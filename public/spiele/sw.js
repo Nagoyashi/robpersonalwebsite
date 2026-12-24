@@ -1,8 +1,9 @@
-const CACHE = 'reisespiele-e64471604a1f';
-const FILES = ["./","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/index-fRUXjSR2.css","./assets/index-j1z-nD0D.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const CACHE = 'reisespiele-01708e98e956';
+const FILES = ["./","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/index-BnjsvpXc.css","./assets/index-CtSGzEo5.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
+self.addEventListener('message', (e) => { if (e.data === 'update') self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
     .then((ks) => Promise.all(ks.filter((k) => k.startsWith('reisespiele-') && k !== CACHE).map((k) => caches.delete(k))))
