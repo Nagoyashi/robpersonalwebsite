@@ -1,5 +1,5 @@
-const CACHE = 'reisespiele-59b79230e7ac';
-const FILES = ["./","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/index-BcKutyT9.css","./assets/index-DkyqQXNr.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
+const CACHE = 'reisespiele-2849512ffc2f';
+const FILES = ["./","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/index-BcKutyT9.css","./assets/index-C0aODQth.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
