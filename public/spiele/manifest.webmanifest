@@ -1,7 +1,7 @@
 {
-  "name": "Reisespiele",
-  "short_name": "Reisespiele",
-  "lang": "de",
+  "name": "Travel Games",
+  "short_name": "Travel Games",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
