@@ -3,9 +3,11 @@ Word lists used by the word games. They are filtered (2 to 11 letters, no names 
 German: github.com/enz/german-wordlist, CC0 1.0.
 English and Spanish: npm packages an-array-of-english-words and an-array-of-spanish-words by Zeke Sikelianos (MIT, below), derived from github.com/lorenbrichter/Words, CC0 1.0.
 Russian: npm package dictionary-ru, dictionary by Alexander I. Lebedev (BSD 3-Clause, below). Modified: only base forms, filtered.
+French: npm package an-array-of-french-words by Zeke Sikelianos (MIT, below). Modified: accents removed, filtered.
+Portuguese: npm package dictionary-pt-pt, dictionary by José João de Almeida, Rui Vilela and Alberto Simões, Universidade do Minho, http://natura.di.uminho.pt. Used under the Mozilla Public License 1.1, https://www.mozilla.org/MPL/1.1/. Modified on 2026-12-26: endings written out, accents removed except ç, filtered. The modified list, the word list file "pt-*.js" in the folder "assets" next to this text, stays under that license.
 Hungarian: npm package dictionary-hu, Magyar Ispell by László Németh and Ferenc Godó, http://magyarispell.sourceforge.net. Used under the Mozilla Public License 1.1, https://www.mozilla.org/MPL/1.1/. Modified on 2026-12-26: only base forms, filtered. The modified list, the word list file "hu-*.js" in the folder "assets" next to this text, stays under that license.
 
------ English, Spanish -----
+----- English, Spanish, French -----
 (The MIT License)
 
 Copyright (c) 2016 Zeke Sikelianos <zeke@sikelianos.com>
