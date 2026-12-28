@@ -312,3 +312,18 @@ from the codebase rather than told to me — please verify.
 - **Revisit when.** The control center accumulates business logic that can break
   silently (then add Vitest for `src/lib/ctrl/`), or a greenfield app is started
   — the T3 default applies to *it*, not retroactively here.
+
+## ADR-017 — Travel games: online mode on its own Supabase project, woken from here
+
+- **Context.** The travel games under `/spiele` get optional accounts and tables
+  for several phones. Free Supabase projects pause after about a week without
+  use, and players should be able to wake the server themselves.
+- **Decision.** The game data lives in a separate Supabase project
+  (`reisespiele`), not in the control-center one. This site only adds
+  `POST /api/spiele-server`, which starts that one project if it is paused. It
+  uses `SPIELE_WAKE_TOKEN`, a Supabase token scoped to that project and to
+  "Project settings", set as a server-only Vercel env var.
+- **Rationale.** Admin data and player data stay apart. The endpoint is public
+  but can do exactly one harmless, repeatable thing, and the token never reaches
+  the browser.
+- **Revisit when.** The game moves to a paid plan or its own server.

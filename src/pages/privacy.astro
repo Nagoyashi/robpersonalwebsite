@@ -4,12 +4,14 @@ import Base from '../layouts/Base.astro';
 // ── LEGAL TEXT — REVIEW BEFORE RELYING ON IT ────────────────────────────────
 // GDPR Art. 13 privacy notice. Reflects the site AS BUILT: static hosting on
 // Vercel, self-hosted fonts, NO cookies, NO analytics, NO contact form.
+// Section 7 covers the optional online mode of the travel games (ADR-017).
+// CONFIRM: data processing agreement with Supabase accepted in its dashboard.
 // If/when analytics or other processing is added (e.g. v0.3.0 Phase B), this
 // MUST be updated. Verify Vercel's company address + transfer mechanism, and
 // consider a German-language version. Not a substitute for legal advice.
 // Reachable on the placeholder too (NOT gated by COMING_SOON).
 // ────────────────────────────────────────────────────────────────────────────
-const updated = '21 June 2026';
+const updated = '28 December 2026';
 ---
 
 <Base title="Privacy Policy — Robert Kiss" description="Privacy policy for kissrobert.com.">
@@ -36,8 +38,9 @@ const updated = '21 June 2026';
         This is a static informational website. It sets <strong>no cookies</strong>,
         uses <strong>no analytics or tracking</strong>, and contains no contact
         form. The only personal data processed is what your browser necessarily
-        transmits to the hosting provider in order to deliver the site, plus any
-        email you choose to send.
+        transmits to the hosting provider in order to deliver the site, any email
+        you choose to send, and, only if you create an account for the online
+        travel games, the data described in section 7.
       </p>
 
       <h2>3. Hosting &amp; server logs</h2>
@@ -77,7 +80,36 @@ const updated = '21 June 2026';
         required.
       </p>
 
-      <h2>7. Your rights</h2>
+      <h2>7. Online accounts for the travel games</h2>
+      <p>
+        The travel games at <a href="/spiele/">/spiele</a> work without an
+        account; scores then stay on your device. If you choose to play online,
+        an account is created. The following is stored: your user name, your
+        password in hashed form, a hashed recovery code, the trips you join, the
+        tables you play at and your scores. Your user name and scores are visible
+        to the other people on the same trip. No email address is asked for. To
+        prevent abuse, sign-ups and failed attempts are counted using a hashed IP
+        address, which is deleted after about one day. The app keeps your sign-in
+        in the local storage of your browser until you sign out.
+      </p>
+      <p>
+        <strong>Purpose &amp; legal basis:</strong> providing the online games
+        you asked for, pursuant to Art. 6 (1) (b) GDPR; preventing abuse is my
+        legitimate interest pursuant to Art. 6 (1) (f) GDPR.
+      </p>
+      <p>
+        <strong>Hosting:</strong> the database and game server run on
+        <strong>Supabase</strong> in Frankfurt, Germany (AWS region
+        eu-central-1), which also processes server log data such as your IP
+        address.
+      </p>
+      <p>
+        <strong>Storage period:</strong> until you delete your account, which you
+        can do at any time in the app under “Play online”. Tables nobody has used
+        for 60 days are deleted automatically.
+      </p>
+
+      <h2>8. Your rights</h2>
       <p>Under the GDPR you have the right to:</p>
       <ul>
         <li>access your personal data (Art. 15);</li>
@@ -95,7 +127,7 @@ const updated = '21 June 2026';
           (Berliner Beauftragte für Datenschutz und Informationsfreiheit)</a>.
       </p>
 
-      <h2>8. Changes</h2>
+      <h2>9. Changes</h2>
       <p>
         As the site evolves, this policy may be updated to reflect new processing
         activities. The “last updated” date above always reflects the current
