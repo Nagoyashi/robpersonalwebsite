@@ -32,6 +32,9 @@ Pages flow** (ADR-002/008 — retired).
    - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` — Postgres +
      auth (ADR-011).
    - `ADMIN_GITHUB_LOGIN` — the single GitHub login allowed into `/admin` (ADR-012).
+   - `SPIELE_WAKE_TOKEN` — lets `/api/spiele-server` start the paused game
+     server (ADR-017). Supabase access token scoped to the project `reisespiele`,
+     permission "Project settings: Read and write".
    - `CRON_SECRET` — protects `/api/cron/ping` + `/api/cron/snapshot`; set the
      **same** value as a **GitHub repo secret** (the Actions send it). Also add
      repo **variable** `CTRL_PING_URL` = the deployed origin (e.g.
