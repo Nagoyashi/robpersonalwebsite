@@ -1,0 +1,1 @@
+import{Mt as e,bt as t}from"./start-BBU6AVhF.js";var n=e();function r(){let[e,r]=n.useState(!1),[i,a]=n.useState(null);return{busy:e,error:i,setError:a,run:async n=>{if(e)return!1;r(!0),a(null);try{return await n(),!0}catch(e){return a(t(e)),!1}finally{r(!1)}}}}export{r as t};
