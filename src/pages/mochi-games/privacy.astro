@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// ── LEGAL TEXT — REVIEW BEFORE RELYING ON IT ────────────────────────────────
+// GDPR Art. 13 notice of the app Mochi Games (/spiele). German and English say
+// the same: change both. Not under /spiele/, the service worker of the app would
+// answer there with the app itself. Linked from the footer of the app.
+// The data processing agreement with Supabase is part of its terms: supabase.com/legal/dpa
+// Not a substitute for legal advice.
+// ────────────────────────────────────────────────────────────────────────────
+const updated = '31 December 2026';
+---
+
+<Base lang="en" title="Privacy Policy for Mochi Games" description="What data the games app Mochi Games processes, and why.">
+  <section class="section container">
+    <div class="prose">
+      <a href="/spiele/" class="back-link">← to the app</a>
+      <h1>Privacy Policy for Mochi Games</h1>
+      <p class="updated">Last updated: {updated} · <a href="/mochi-games/datenschutz" hreflang="de">Deutsch</a></p>
+
+      <h2>1. Controller</h2>
+      <p>
+        The controller for data processing in the app Mochi Games (kissrobert.com/spiele) is:
+      </p>
+      <p>
+        Robert Madocsa Kiss<br />
+        Dettelbacher Weg 19<br />
+        13189 Berlin, Germany<br />
+        Email: <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>
+      </p>
+      <p>
+        The rest of the website is covered by the <a href="/privacy">general privacy policy</a>.
+      </p>
+
+      <h2>2. In short</h2>
+      <ul>
+        <li>Without an account, your scores stay on your device.</li>
+        <li>With an account, a server in Frankfurt stores what is needed to play with others. No email address is asked for.</li>
+        <li>There are no ads, no tracking, no analytics services and no cookies.</li>
+        <li>You can delete your account in the app at any time.</li>
+      </ul>
+
+      <h2>3. Loading the app</h2>
+      <p>
+        The app is delivered by <strong>Vercel Inc.</strong> (340 S Lemon Ave #4133, Walnut, CA 91789, USA). When it loads, Vercel processes technically necessary data: IP address, time, requested address, referring page, and browser and operating system. This is needed to deliver the app securely (legitimate interest, Art. 6 (1) (f) GDPR). Data may be transferred to the USA, safeguarded by the EU Standard Contractual Clauses and/or the EU–US Data Privacy Framework. Fonts come from the same server, not from third parties.
+      </p>
+
+      <h2>4. What is stored on your device</h2>
+      <p>
+        The app keeps scores, settings, unfinished games, your profile, a random device code and its own files for playing offline in the storage of your browser. If you are signed in, your sign-in is kept there too until you sign out. This is necessary for the app to work (Section 25 (2) of the German TDDDG). You can delete all of it by removing the website data in your browser or the app.
+      </p>
+      <p>
+        If you steer a game by tilting, the app reads the motion sensor on your device only. If you share something, the share menu of your device opens. You decide where it goes.
+      </p>
+
+      <h2>5. Your account</h2>
+      <p>
+        If you create an account, the following is stored:
+      </p>
+      <ul>
+        <li>user name, display name, avatar and clothes,</li>
+        <li>your password and your recovery code, both only as a hash, so they cannot be read,</li>
+        <li>XP, cookies (the in-app currency), wins, rounds, achievements and costumes, per device with a random device code,</li>
+        <li>your friends, your friend code, and open or declined requests,</li>
+        <li>your trips, invitations, tables, moves and scores,</li>
+        <li>results of the daily challenge: time, hints, streak and streak freezes.</li>
+      </ul>
+      <p>
+        A user name and a password are required for an account. Without one you can still use the app alone, against bots and together on one device. The legal basis is providing the online games you want to use (Art. 6 (1) (b) GDPR).
+      </p>
+
+      <h2>6. Playing as a guest</h2>
+      <p>
+        You can also join a trip without an account. Then only the name you enter, your avatar, the trip, your tables and your scores are stored. They are deleted when you leave the trip or do not come back for 30 days.
+      </p>
+
+      <h2>7. What others can see</h2>
+      <ul>
+        <li><strong>People on the same trip</strong> see your display name, avatar, scores, and whether you are on the trip or at the table right now.</li>
+        <li><strong>Friends</strong> see whether you have the app open right now, your XP of this week and the last one, and your daily challenge streak.</li>
+        <li><strong>People on the same trip, friends, and people you have sent a friend request</strong> can open your profile: XP, wins, rounds, achievements, the month you joined and the trips you share.</li>
+      </ul>
+      <p>
+        Other players do not see your user name. Whether you are there right now is only passed on live and not stored.
+      </p>
+
+      <h2>8. Notifications on your phone</h2>
+      <p>
+        If you turn on notifications, your device tells you when it is your turn or when a friend invites you to a table. For this, the address your browser creates for notifications and the keys to encrypt them are stored with your account. The message names the game and the people at the table. It is encrypted and delivered by the push service of your browser or device (Apple, Google, Mozilla or Microsoft), which may process data outside the EU.
+      </p>
+      <p>
+        To avoid disturbing you needlessly, the app notes which move you have last seen at a table and whether you have seen an invitation.
+      </p>
+      <p>
+        This happens only with your consent (Art. 6 (1) (a) GDPR). You can withdraw it at any time in the settings of the app. The address is deleted when you turn notifications off, delete your account, or when the push service reports it as no longer valid.
+      </p>
+
+      <h2>9. What the operator can see</h2>
+      <p>
+        As the operator I can see user names with the date of joining, the last visit, XP, rounds and the number of cookies. I can give an account extra rights in the shop (“VIP”). How many people play per day and how often each game is played is counted only as totals, without any link to an account. The legal basis is my legitimate interest in running and improving the app (Art. 6 (1) (f) GDPR).
+      </p>
+
+      <h2>10. Protection against abuse</h2>
+      <p>
+        Sign-ups and failed attempts are counted so nobody can guess passwords. For this, your IP address is stored only as a hash and deleted after about one day. The legal basis is my legitimate interest in a secure app (Art. 6 (1) (f) GDPR).
+      </p>
+
+      <h2>11. Where the data is stored</h2>
+      <p>
+        The database and game server run on <strong>Supabase</strong> in Frankfurt, Germany (AWS region eu-central-1). Supabase also processes server logs, such as your IP address. A data processing agreement pursuant to Art. 28 GDPR is in place with Supabase. Access from countries outside the EU cannot be ruled out entirely; the EU Standard Contractual Clauses apply to it. I do not sell data or pass it on for advertising.
+      </p>
+
+      <h2>12. How long data is kept</h2>
+      <ul>
+        <li>Account, friends and profile: until you delete your account. You can do so at any time in your profile under settings.</li>
+        <li>Tables nobody uses any more: 60 days.</li>
+        <li>XP per day for the weekly race: about 35 days.</li>
+        <li>Daily challenge results: entries older than about 150 days are deleted when you send your next result.</li>
+        <li>Guest access: until you leave the trip, otherwise 30 days after the last visit.</li>
+      </ul>
+
+      <h2>13. Your rights</h2>
+      <p>
+        You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object (Art. 21). You can withdraw consent at any time for the future. To do so, write to <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. There is no automated decision-making.
+      </p>
+      <p>
+        You can also lodge a complaint with a supervisory authority. The one responsible is the <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener">Berlin Commissioner for Data Protection and Freedom of Information</a>.
+      </p>
+
+      <h2>14. Changes</h2>
+      <p>
+        When new features are added, this page is updated. The date at the top shows the current version.
+      </p>
+    </div>
+  </section>
+</Base>

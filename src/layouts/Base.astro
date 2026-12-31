@@ -15,10 +15,13 @@ import { INDEXABLE } from '../config/site';
 interface Props {
   title: string;
   description?: string;
+  /** Language of the page content. */
+  lang?: string;
 }
 const {
   title,
   description = 'Robert Kiss — I design, build, and run software products. Solo.',
+  lang = 'en',
 } = Astro.props;
 
 const siteName = 'Robert Kiss';
@@ -28,7 +31,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
