@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// ── LEGAL TEXT — REVIEW BEFORE RELYING ON IT ────────────────────────────────
+// GDPR Art. 13 notice of the app Mochi Games (/spiele). German and English say
+// the same: change both. Not under /spiele/, the service worker of the app would
+// answer there with the app itself. Linked from the footer of the app.
+// CONFIRM: data processing agreement with Supabase accepted in its dashboard.
+// Not a substitute for legal advice.
+// ────────────────────────────────────────────────────────────────────────────
+const updated = '31. Dezember 2026';
+---
+
+<Base lang="de" title="Datenschutz für Mochi Games" description="Welche Daten die Spiele-App Mochi Games verarbeitet und warum.">
+  <section class="section container">
+    <div class="prose">
+      <a href="/spiele/" class="back-link">← zur App</a>
+      <h1>Datenschutz für Mochi Games</h1>
+      <p class="updated">Stand: {updated} · <a href="/mochi-games/privacy" hreflang="en">English</a></p>
+
+      <h2>1. Verantwortlich</h2>
+      <p>
+        Verantwortlich für die Datenverarbeitung in der App Mochi Games (kissrobert.com/spiele) ist:
+      </p>
+      <p>
+        Robert Madocsa Kiss<br />
+        Dettelbacher Weg 19<br />
+        13189 Berlin, Deutschland<br />
+        E-Mail: <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>
+      </p>
+      <p>
+        Für den Rest der Website gilt die <a href="/privacy" hreflang="en">allgemeine Datenschutzerklärung</a>.
+      </p>
+
+      <h2>2. Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Ohne Account bleiben deine Spielstände auf deinem Gerät.</li>
+        <li>Mit Account speichert ein Server in Frankfurt, was du zum Spielen mit anderen brauchst. Eine E-Mail-Adresse wird nicht verlangt.</li>
+        <li>Es gibt keine Werbung, kein Tracking, keine Analysedienste und keine Cookies.</li>
+        <li>Du kannst deinen Account jederzeit in der App löschen.</li>
+      </ul>
+
+      <h2>3. Aufruf der App</h2>
+      <p>
+        Die App wird von <strong>Vercel Inc.</strong> (340 S Lemon Ave #4133, Walnut, CA 91789, USA) ausgeliefert. Beim Laden verarbeitet Vercel technisch nötige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, vorherige Seite und Angaben zu Browser und Betriebssystem. Das ist nötig, um die App sicher bereitzustellen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA gelangen. Grundlage dafür sind die EU-Standardvertragsklauseln und/oder das EU-US Data Privacy Framework. Schriften kommen vom selben Server, nicht von Dritten.
+      </p>
+
+      <h2>4. Was auf deinem Gerät liegt</h2>
+      <p>
+        Die App legt im Speicher deines Browsers Spielstände, Einstellungen, angefangene Spiele, dein Profil, eine zufällige Gerätekennung und ihre eigenen Dateien für das Spielen ohne Internet ab. Bist du angemeldet, liegt dort auch deine Anmeldung, bis du dich abmeldest. Das ist nötig, damit die App funktioniert (§ 25 Abs. 2 TDDDG). Du kannst alles löschen, indem du die Websitedaten im Browser oder die App entfernst.
+      </p>
+      <p>
+        Steuerst du ein Spiel durch Kippen, wertet die App den Lagesensor nur auf deinem Gerät aus. Teilst du etwas, öffnet sich das Teilen-Menü deines Geräts. Du entscheidest, wohin es geht.
+      </p>
+
+      <h2>5. Dein Account</h2>
+      <p>
+        Wenn du einen Account anlegst, wird gespeichert:
+      </p>
+      <ul>
+        <li>Benutzername, Anzeigename, Figur und Kleidung,</li>
+        <li>dein Passwort und dein Notfallcode, beide nur als Hash, also nicht lesbar,</li>
+        <li>XP, Cookies (die Spielwährung der App), Siege, Runden, Erfolge und Kostüme, je Gerät mit einer zufälligen Gerätekennung,</li>
+        <li>deine Freunde, dein Freundescode und offene oder abgelehnte Anfragen,</li>
+        <li>deine Reisen, Einladungen, Tische, Spielzüge und Punkte,</li>
+        <li>Ergebnisse der täglichen Challenge: Zeit, Hinweise, Serie und Serienschutz.</li>
+      </ul>
+      <p>
+        Benutzername und Passwort sind für einen Account nötig. Ohne Account kannst du die App trotzdem allein, gegen Bots und zusammen auf einem Gerät nutzen. Grundlage ist die Bereitstellung der Online-Spiele, die du nutzen möchtest (Art. 6 Abs. 1 lit. b DSGVO).
+      </p>
+
+      <h2>6. Als Gast spielen</h2>
+      <p>
+        Du kannst einer Reise auch ohne Account beitreten. Dann werden nur dein eingegebener Name, deine Figur, die Reise, deine Tische und deine Punkte gespeichert. Sie werden gelöscht, wenn du die Reise verlässt oder 30 Tage nicht wiederkommst.
+      </p>
+
+      <h2>7. Was andere sehen</h2>
+      <ul>
+        <li><strong>Mitreisende</strong> sehen deinen Anzeigenamen, deine Figur, deine Punkte und ob du gerade auf der Reise oder am Tisch bist.</li>
+        <li><strong>Freunde</strong> sehen, ob du die App gerade offen hast, deine XP dieser und der letzten Woche und deine Serie in der täglichen Challenge.</li>
+        <li><strong>Mitreisende, Freunde und Personen, denen du eine Freundschaftsanfrage geschickt hast,</strong> können dein Profil öffnen: XP, Siege, Runden, Erfolge, den Monat deines Beitritts und gemeinsame Reisen.</li>
+      </ul>
+      <p>
+        Deinen Benutzernamen sehen andere Spieler nicht. Ob du gerade da bist, wird nur live weitergegeben und nicht gespeichert.
+      </p>
+
+      <h2>8. Mitteilungen aufs Handy</h2>
+      <p>
+        Schaltest du Mitteilungen ein, meldet sich dein Gerät, wenn du dran bist oder ein Freund dich an einen Tisch einlädt. Dafür werden die Adresse, die dein Browser für Mitteilungen erzeugt, und die Schlüssel zum Verschlüsseln bei deinem Account gespeichert. Die Mitteilung nennt das Spiel und die Leute am Tisch. Sie wird verschlüsselt und vom Dienst deines Browsers oder Geräts zugestellt (Apple, Google, Mozilla oder Microsoft), der Daten auch außerhalb der EU verarbeiten kann.
+      </p>
+      <p>
+        Damit du nicht unnötig gestört wirst, merkt sich die App, welchen Zug du an einem Tisch zuletzt gesehen hast und ob du eine Einladung gesehen hast.
+      </p>
+      <p>
+        Das geschieht nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den Einstellungen der App widerrufen. Die Adresse wird gelöscht, wenn du Mitteilungen ausschaltest, deinen Account löschst oder der Dienst sie als ungültig meldet.
+      </p>
+
+      <h2>9. Was der Betreiber sieht</h2>
+      <p>
+        Als Betreiber sehe ich Benutzernamen mit Beitrittsdatum, letztem Besuch, XP, Runden und Zahl der Cookies. Ich kann einem Account zusätzliche Rechte im Shop geben („VIP“). Wie viele Leute pro Tag spielen und wie oft jedes Spiel gespielt wird, zähle ich nur als Summe ohne Bezug zu einem Account. Grundlage ist mein berechtigtes Interesse, die App zu betreiben und zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+
+      <h2>10. Schutz vor Missbrauch</h2>
+      <p>
+        Anmeldungen und Fehlversuche werden gezählt, damit niemand Passwörter durchprobiert. Dafür wird deine IP-Adresse nur als Hash gespeichert und nach etwa einem Tag gelöscht. Grundlage ist mein berechtigtes Interesse an einer sicheren App (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+
+      <h2>11. Wo die Daten liegen</h2>
+      <p>
+        Datenbank und Spielserver laufen bei <strong>Supabase</strong> in Frankfurt (AWS-Region eu-central-1). Supabase verarbeitet auch Server-Protokolle, zum Beispiel deine IP-Adresse. Ein Zugriff aus Ländern außerhalb der EU lässt sich dabei nicht ganz ausschließen. Ich verkaufe keine Daten und gebe sie nicht zu Werbezwecken weiter.
+      </p>
+
+      <h2>12. Wie lange gespeichert wird</h2>
+      <ul>
+        <li>Account, Freunde und Profil: bis du deinen Account löschst. Das geht jederzeit im Profil unter Einstellungen.</li>
+        <li>Tische, die niemand mehr nutzt: 60 Tage.</li>
+        <li>XP pro Tag für das Wochenrennen: etwa 35 Tage.</li>
+        <li>Ergebnisse der täglichen Challenge: Einträge, die älter als etwa 150 Tage sind, werden beim nächsten Ergebnis gelöscht.</li>
+        <li>Gastzugänge: bis du die Reise verlässt, sonst 30 Tage nach dem letzten Besuch.</li>
+      </ul>
+
+      <h2>13. Deine Rechte</h2>
+      <p>
+        Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib dafür an <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. Eine automatisierte Entscheidungsfindung findet nicht statt.
+      </p>
+      <p>
+        Du kannst dich auch bei einer Aufsichtsbehörde beschweren. Zuständig ist die <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener">Berliner Beauftragte für Datenschutz und Informationsfreiheit</a>.
+      </p>
+
+      <h2>14. Änderungen</h2>
+      <p>
+        Kommen neue Funktionen dazu, wird diese Seite angepasst. Oben steht, von wann die aktuelle Fassung ist.
+      </p>
+    </div>
+  </section>
+</Base>

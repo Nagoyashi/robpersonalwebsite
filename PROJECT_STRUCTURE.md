@@ -50,6 +50,7 @@ robpersonalwebsite/
 │   ├── pages/
 │   │   ├── index.astro     # Homepage (hero + status badge, fleet, now, contact mailto).
 │   │   ├── now/uses/log/…  # Public pages + imprint, privacy (all prerendered).
+│   │   ├── mochi-games/    # Privacy notice of the games app, German + English.
 │   │   ├── robots.txt.ts   # Generated robots.txt.
 │   │   ├── admin/          # PRIVATE plane (prerender = false, gated):
 │   │   │   ├── index.astro #   Overview / Unified Ops View.
