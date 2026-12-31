@@ -29,9 +29,7 @@ Pages flow** (ADR-002/008 — retired).
      exposed to the client bundle.
 4. **Server-plane secrets** (private plane — set as Vercel env vars, server-only,
    no `PUBLIC_` prefix; full contract in [`.env.example`](.env.example)):
-   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` — Postgres +
-     auth (ADR-011).
-   - `ADMIN_GITHUB_LOGIN` — the single GitHub login allowed into `/admin` (ADR-012).
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` — Postgres (ADR-011).
    - `SPIELE_WAKE_TOKEN` — lets `/api/spiele-server` start the paused game
      server (ADR-017). Supabase access token scoped to the project `reisespiele`,
      permission "Project settings: Read and write".
@@ -39,6 +37,28 @@ Pages flow** (ADR-002/008 — retired).
      **same** value as a **GitHub repo secret** (the Actions send it). Also add
      repo **variable** `CTRL_PING_URL` = the deployed origin (e.g.
      `https://kissrobert.com`) so the cron Actions know where to call.
+
+## Getting into `/admin` (ADR-018)
+
+Robert asks Claude for a link, or runs this himself in the SQL editor of the
+Supabase project `kissrobert-control-center`:
+
+```sql
+select private.admin_link();  -- works once, within ten minutes
+select private.admin_lock();  -- emergency: ends every session and link
+```
+
+## Mochi Games in the control center (ADR-018)
+
+Once, or to change the key: run the first line in `kissrobert-control-center`
+and put the hash it prints into the second one, in `reisespiele`.
+
+```sql
+select private.new_service_key('mochi');
+insert into private.admin_keys (hash) values ('<hash>');
+```
+
+Delete older rows of `private.admin_keys` when changing it.
 
 ## Deploy procedure (per release)
 

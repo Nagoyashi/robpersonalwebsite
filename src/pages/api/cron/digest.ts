@@ -3,7 +3,7 @@
  *
  * Called on a schedule by a GitHub Action (.github/workflows/digest.yml) — same
  * pattern as the uptime pinger and ops snapshotter: NOT under /admin, so the
- * OAuth middleware doesn't gate it; protected by CRON_SECRET. Gathers real
+ * session middleware doesn't gate it; protected by CRON_SECRET. Gathers real
  * fleet signals, has Claude synthesize a brief, and stores it in `digests`.
  * Delivery (email/ntfy) is a separate concern (#61); this only generates+stores.
  */

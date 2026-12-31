@@ -15,7 +15,7 @@ default, and is honest: real data only, no invented metrics.
 
 - **Phase 4 — Control center.** `v0.3.0` (Phase A) is **shipped**: a
   **two-plane app** on Vercel (Pages retired) — the public homepage plus a
-  private, OAuth-gated **`/admin`** console (Ops View, uptime, connectors +
+  private, link-gated **`/admin`** console (Ops View, uptime, connectors +
   snapshots, Notes/Marketing, security baseline). **Now in `v0.4.0` — "the
   cockpit gets a brain"** (Phase D): an AI layer over the fleet — a scheduled
   Claude "state of the fleet" digest + delivery, ops memory on Supabase
