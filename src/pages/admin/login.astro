@@ -36,7 +36,8 @@ const used = Astro.url.searchParams.has('error');
     <script is:inline>
       // The link carries its token behind the #, which browsers never send. It
       // goes out with the tap on the button, so a link preview cannot use it up.
-      (function () {
+      // A second link opened over this page changes only the part behind the #.
+      function unlock() {
         const token = location.hash.slice(1);
         if (!/^[0-9a-f]{64}$/.test(token)) return;
         history.replaceState(null, '', '/admin/login');
@@ -46,7 +47,9 @@ const used = Astro.url.searchParams.has('error');
         document.querySelector('[data-locked]').hidden = true;
         const err = document.querySelector('.err');
         if (err) err.hidden = true;
-      })();
+      }
+      unlock();
+      addEventListener('hashchange', unlock);
     </script>
 
     <style>
