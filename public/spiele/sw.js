@@ -1,6 +1,6 @@
-const CACHE = 'reisespiele-b0d4bf101afa';
-const FILES = ["./","./assets/comfortaa-cyrillic-700-normal-JYapvXIo.woff2","./assets/comfortaa-latin-ext-700-normal-YlgQNnFf.woff2","./assets/de-CWhCk-3H.js","./assets/en-CnjcEIdG.js","./assets/en-DYImqB8Y.js","./assets/es-BNIYBrZM.js","./assets/es-BVMZYVbG.js","./assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/fr-CepnIZyA.js","./assets/fr-D78oWs5r.js","./assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","./assets/hu-C046MzW4.js","./assets/hu-DWBi9qTB.js","./assets/index-CtgnEXUd.css","./assets/index-DXv_bn23.js","./assets/module-CRI8lbVs.js","./assets/nunito-cyrillic-wght-normal-DJDsJNs-.woff2","./assets/pt-CUjWqeyE.js","./assets/pt-DPOOdtvO.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./assets/righteous-latin-ext-400-normal-rbdiPHGJ.woff2","./assets/ru-CIwm0-Zj.js","./assets/ru-sjTx3bMR.js","./assets/russo-one-cyrillic-400-normal-RG7kXXP2.woff2","./assets/start-BVqcfC26.css","./assets/start-kj5Uqnnf.js","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest","./wortlisten.txt"];
-const ENTRY = ["assets/index-CtgnEXUd.css","assets/index-DXv_bn23.js"];
+const CACHE = 'reisespiele-008feb7c8326';
+const FILES = ["./","./assets/comfortaa-cyrillic-700-normal-JYapvXIo.woff2","./assets/comfortaa-latin-ext-700-normal-YlgQNnFf.woff2","./assets/de-CWhCk-3H.js","./assets/en-B1EGzY5w.js","./assets/en-DYImqB8Y.js","./assets/es-BVMZYVbG.js","./assets/es-DbJjaCDR.js","./assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/fr-D78oWs5r.js","./assets/fr-RuLdtaU2.js","./assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","./assets/hu-C046MzW4.js","./assets/hu-uauLUFQw.js","./assets/index-BqugCGY-.js","./assets/index-CtgnEXUd.css","./assets/module-CRI8lbVs.js","./assets/nunito-cyrillic-wght-normal-DJDsJNs-.woff2","./assets/pt-CUjWqeyE.js","./assets/pt-ClXVmMM0.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./assets/righteous-latin-ext-400-normal-rbdiPHGJ.woff2","./assets/ru-enW5cOLp.js","./assets/ru-sjTx3bMR.js","./assets/russo-one-cyrillic-400-normal-RG7kXXP2.woff2","./assets/start-BVqcfC26.css","./assets/start-Cp3lijmU.js","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest","./wortlisten.txt"];
+const ENTRY = ["assets/index-BqugCGY-.js","assets/index-CtgnEXUd.css"];
 // While a release rolls out, the host may still send the old page. Stored with the new files it would stay blank offline, so such a mix is thrown away and tried again later.
 const store = async () => {
   const c = await caches.open(CACHE);
@@ -22,15 +22,16 @@ self.addEventListener('fetch', (e) => {
   const key = e.request.mode === 'navigate' ? './' : e.request;
   e.respondWith(caches.open(CACHE).then((c) => c.match(key, { ignoreVary: true, ignoreSearch: true })).then((hit) => hit || fetch(e.request)));
 });
-// "Your turn", see src/online/calls.ts. The words lie on their own shelf, in the language of the app. Phones take the right away if a call shows nothing.
+// "Your turn" and invitations, see src/online/calls.ts. The words lie on their own shelf, in the language of the app. Phones take the right away if a call shows nothing.
 self.addEventListener('push', (e) => { e.waitUntil((async () => {
   let call = {}, words = {};
   try { call = e.data.json(); } catch { /* shown without the table */ }
   try { words = await (await (await caches.open('mochi-calls')).match('./calls.json')).json(); } catch { /* shown without words */ }
   const game = words.games?.[call.game] ?? '', others = Array.isArray(call.others) ? call.others.join(', ') : '';
-  const parts = [game, others];
+  const parts = [game, others], by = typeof call.by === 'string' ? call.by : '';
+  const title = by ? words.call?.replace('{0}', () => by) : words.turn;
   const body = game && others && words.with ? words.with.replace(/\{([01])\}/g, (_, i) => parts[i]) : game;
-  await self.registration.showNotification(words.turn ?? 'Mochi Games', { body, icon: './icon-192.png', data: '#tisch=' + call.trip + '.' + call.table, ...(call.table && { tag: call.table, renotify: true }) });
+  await self.registration.showNotification(title ?? 'Mochi Games', { body, icon: './icon-192.png', data: by ? '#einladung' : '#tisch=' + call.trip + '.' + call.table, ...(call.table && { tag: call.table, renotify: true }) });
 })()); });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
