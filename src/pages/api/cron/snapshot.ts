@@ -2,7 +2,7 @@
  * /api/cron/snapshot — the GitHub ops snapshotter (ADR-013, #25).
  *
  * Called on a schedule by a GitHub Action (.github/workflows/snapshot.yml) —
- * same pattern as the uptime pinger: NOT under /admin, so the OAuth middleware
+ * same pattern as the uptime pinger: NOT under /admin, so the session middleware
  * doesn't gate it; protected instead by CRON_SECRET (the Action sends
  * `Authorization: Bearer <CRON_SECRET>`). Runs the GitHub connector for every
  * connectable product and writes each normalized ops row into `snapshots`.

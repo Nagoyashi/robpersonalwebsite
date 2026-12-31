@@ -181,7 +181,7 @@ from the codebase rather than told to me — please verify.
 
 ## ADR-012 — `/admin` auth: GitHub OAuth, single-operator allowlist
 
-- **Status.** Accepted, not yet implemented (v0.3.0).
+- **Status.** Superseded by ADR-018.
 - **Context.** Only Robert logs in; the admin controls sensitive operations.
 - **Decision.** Authenticate via **GitHub OAuth** (Supabase Auth), **allowlisted
   to Robert's GitHub account only**. Audit-log control actions.
@@ -327,3 +327,31 @@ from the codebase rather than told to me — please verify.
   but can do exactly one harmless, repeatable thing, and the token never reaches
   the browser.
 - **Revisit when.** The game moves to a paid plan or its own server.
+
+## ADR-018 — `/admin` opens with a one-time link; Mochi Games in the control center
+
+- **Status.** Accepted. Supersedes ADR-012.
+- **Context.** Robert wants to be let in from his Claude chat: he asks, gets a
+  link, and the page itself only offers signing out. The control center also
+  gets its first control over real users (VIPs of Mochi Games). The former gate
+  compared a GitHub login from `user_metadata`, a field that signed-in Supabase
+  users can edit themselves, so it was weaker than it looked.
+- **Decision.** `private.admin_link()` makes a link that works once within ten
+  minutes and opens a session of seven days, role `superadmin`. It can only be
+  called with direct SQL access to the control-center project, which Claude has
+  through Robert's Supabase connector and Robert through the SQL editor. The
+  database stores hashes only. GitHub OAuth, `@supabase/ssr`,
+  `SUPABASE_ANON_KEY` and `ADMIN_GITHUB_LOGIN` are gone.
+- **Decision.** The site reads the games database through three functions
+  (`admin_overview`, `admin_people`, `admin_set_vip`), not with its service-role
+  key. Their key is made in the vault of the control-center database; the games
+  database knows its hash. It is not an env var, so nobody has to copy it.
+- **Rationale.** Whoever holds Robert's Claude or Supabase account can enter, and
+  nobody else; before, it was his GitHub account. A leaked link is worth ten
+  minutes at most and nothing once used. The games key cannot read cards,
+  passwords or, should they ever exist, mail addresses.
+- **Known limit.** `/spiele` shares the origin with `/admin`. Hostile script in
+  the games could act in an open admin session. The games allow scripts from
+  their own files only; a subdomain for the admin would remove the risk.
+- **Revisit when.** A second person needs access, or the games get a public
+  launch (then move `/admin` to its own subdomain).

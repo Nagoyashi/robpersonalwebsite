@@ -1,19 +1,13 @@
 ---
-export const prerender = false; // must run server-side (reads ?error, sets no cache)
+export const prerender = false; // must run server-side (reads the session and ?error)
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/poppins/400.css';
-import { authConfigured } from '../../lib/ctrl/auth';
+import { isSignedIn } from '../../lib/ctrl/auth';
 
-const errors: Record<string, string> = {
-  denied: 'That GitHub account is not on the allowlist.',
-  oauth: 'Could not start GitHub sign-in. Check the provider config.',
-  exchange: 'Sign-in failed on callback. Try again.',
-  nocode: 'Sign-in was cancelled.',
-};
-const err = Astro.url.searchParams.get('error');
-const errMsg = err ? (errors[err] ?? 'Sign-in failed.') : null;
+if (await isSignedIn(Astro.cookies)) return Astro.redirect('/admin/mochi');
+const used = Astro.url.searchParams.has('error');
 ---
 
 <!doctype html>
@@ -21,7 +15,7 @@ const errMsg = err ? (errors[err] ?? 'Sign-in failed.') : null;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>rob//ctrl — sign in</title>
+    <title>rob//ctrl — locked</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
@@ -30,26 +24,30 @@ const errMsg = err ? (errors[err] ?? 'Sign-in failed.') : null;
       <div class="logo">rob<span class="s">//</span><span class="c">ctrl</span></div>
       <div class="sub">control center</div>
 
-      {errMsg && <div class="err">{errMsg}</div>}
+      {used && <div class="err">This link is used up or older than ten minutes. Ask for a new one.</div>}
 
-      {
-        authConfigured ? (
-          <a class="btn" href="/admin/auth/signin">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.4.5 0 5.9 0 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 22.4 24 17.9 24 12.6 24 5.9 18.6.5 12 .5Z" />
-            </svg>
-            sign in with GitHub
-          </a>
-        ) : (
-          <div class="err">
-            Auth is not configured yet — set SUPABASE_URL, SUPABASE_ANON_KEY, and ADMIN_GITHUB_LOGIN,
-            and enable the GitHub provider in Supabase.
-          </div>
-        )
-      }
-
-      <div class="note">private · single operator</div>
+      <form method="post" action="/admin/auth/enter" hidden>
+        <input type="hidden" name="link" />
+        <button class="btn">open control center</button>
+      </form>
+      <div class="note" data-locked>locked · opens with a personal link only</div>
     </div>
+
+    <script is:inline>
+      // The link carries its token behind the #, which browsers never send. It
+      // goes out with the tap on the button, so a link preview cannot use it up.
+      (function () {
+        const token = location.hash.slice(1);
+        if (!/^[0-9a-f]{64}$/.test(token)) return;
+        history.replaceState(null, '', '/admin/login');
+        const form = document.querySelector('form');
+        form.elements.link.value = token;
+        form.hidden = false;
+        document.querySelector('[data-locked]').hidden = true;
+        const err = document.querySelector('.err');
+        if (err) err.hidden = true;
+      })();
+    </script>
 
     <style>
       html,
@@ -91,17 +89,15 @@ const errMsg = err ? (errors[err] ?? 'Sign-in failed.') : null;
         margin: 6px 0 28px;
       }
       .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 11px 20px;
+        padding: 13px 22px;
         border-radius: 9px;
         background: #00e0ff;
         color: #03040a;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 700;
         font-size: 14px;
-        text-decoration: none;
+        border: 0;
+        cursor: pointer;
         transition: box-shadow 0.15s ease;
       }
       .btn:hover {

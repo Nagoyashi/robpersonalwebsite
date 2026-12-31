@@ -26,14 +26,15 @@ robpersonalwebsite/
 │   │   ├── products.ts     # SINGLE SOURCE OF TRUTH for the fleet (hand-maintained).
 │   │   └── site.ts         # Site-wide flags (e.g. COMING_SOON gate).
 │   ├── env.d.ts            # Ambient types (incl. App.Locals: the audit-log operator).
-│   ├── middleware.ts       # Gates /admin: OAuth allowlist, fails closed (ADR-012).
+│   ├── middleware.ts       # Gates /admin: session check, fails closed (ADR-018).
 │   ├── lib/
 │   │   ├── github.ts       # PUBLIC plane: build-time-only GitHub fetchers + fallback.
 │   │   ├── format.ts       # Date / status-label helpers.
 │   │   └── ctrl/           # PRIVATE plane data layer (server-only; never client).
-│   │       ├── auth.ts     # Supabase GitHub-OAuth client + allowlist (ADR-012).
+│   │       ├── auth.ts     # One-time links and sessions (ADR-018).
 │   │       ├── db.ts       # Service-role Postgres access: notes, marketing,
 │   │       │               #   uptime, snapshots, audit log (deny-by-default RLS).
+│   │       ├── mochi.ts    # Mochi Games: numbers, users, VIPs (ADR-018).
 │   │       ├── overview.ts # Unified Ops View: snapshot-first, live fallback.
 │   │       ├── monitors.ts # Uptime targets derived from products.ts.
 │   │       └── connectors/
@@ -45,17 +46,18 @@ robpersonalwebsite/
 │   │   └── AdminShell.astro# PRIVATE shell: sidebar, control-center chrome.
 │   ├── components/
 │   │   ├── *.astro         # Public pieces (Nav, Footer, FleetCard, StatusPill, …).
-│   │   └── admin/          # Control-center pieces (Sidebar, PageHeader).
+│   │   └── admin/          # Control-center pieces (Sidebar, PageHeader, DayChart).
 │   ├── pages/
 │   │   ├── index.astro     # Homepage (hero + status badge, fleet, now, contact mailto).
 │   │   ├── now/uses/log/…  # Public pages + imprint, privacy (all prerendered).
 │   │   ├── robots.txt.ts   # Generated robots.txt.
 │   │   ├── admin/          # PRIVATE plane (prerender = false, gated):
 │   │   │   ├── index.astro #   Overview / Unified Ops View.
-│   │   │   ├── login.astro #   OAuth entry (open — no redirect loop).
+│   │   │   ├── login.astro #   Locked page, takes the link (open — no redirect loop).
+│   │   │   ├── mochi.astro #   Mochi Games: growth, usage, VIPs.
 │   │   │   ├── notes|marketing|uptime|analytics|ideation.astro
-│   │   │   ├── auth/       #   signin / callback / signout.
-│   │   │   └── api/        #   CRUD JSON routes (notes, marketing, seo) — audited.
+│   │   │   ├── auth/       #   enter / signout.
+│   │   │   └── api/        #   CRUD JSON routes (notes, marketing, seo, mochi) — audited.
 │   │   └── api/cron/       # Cron endpoints (NOT under /admin; CRON_SECRET-gated):
 │   │       ├── ping.ts     #   uptime pinger (#Phase 3).
 │   │       └── snapshot.ts #   GitHub ops snapshotter (ADR-013, #25).

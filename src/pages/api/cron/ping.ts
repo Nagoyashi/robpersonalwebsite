@@ -3,7 +3,7 @@
  *
  * Called every ~5 min by a scheduled GitHub Action (.github/workflows/uptime.yml)
  * — free and plan-independent, vs Vercel Cron which needs Pro for sub-daily runs.
- * NOT under /admin, so the OAuth middleware doesn't gate it — instead it's
+ * NOT under /admin, so the session middleware doesn't gate it — instead it's
  * protected by CRON_SECRET (the Action sends `Authorization: Bearer <CRON_SECRET>`).
  * Pings each monitored endpoint, records a check, and opens/closes incidents.
  */

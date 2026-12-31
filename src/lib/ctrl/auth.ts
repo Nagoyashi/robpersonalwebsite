@@ -1,59 +1,51 @@
 /**
- * auth.ts — control-center authentication (ADR-012).
+ * auth.ts — control-center authentication (ADR-018).
  *
- * GitHub OAuth via Supabase Auth, allowlisted to a single operator. All auth
- * runs server-side (SSR + API routes); the publishable/anon key + URL are read
- * as server env vars. The Supabase session lives in httpOnly cookies managed by
- * @supabase/ssr — never touched by client JS.
+ * One operator, no passwords, no sign-in button: a one-time link opens a
+ * session, and the page itself only offers signing out. Links are made with
+ * direct SQL access to the control-center database (see DEPLOY.md), which this
+ * code cannot do. Only hashes leave this file towards the database.
  */
-import { createServerClient } from '@supabase/ssr';
+import { createHash, randomBytes } from 'node:crypto';
 import type { AstroCookies } from 'astro';
+import { db } from './db';
 
-// Static import.meta.env access (Vite only resolves literal keys — a dynamic
-// import.meta.env[k] silently misses custom vars) + process.env for the Vercel
-// runtime. These are non-rotating, non-secret values (URL, publishable key,
-// a GitHub login).
-const SUPABASE_URL = import.meta.env.SUPABASE_URL || process.env.SUPABASE_URL || '';
-const SUPABASE_KEY = import.meta.env.SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
+/** The only role there is. Also the actor in the audit log. */
+export const SUPERADMIN = 'superadmin';
 
-/** GitHub login allowed into /admin (single operator). */
-const ADMIN_LOGIN = (import.meta.env.ADMIN_GITHUB_LOGIN || process.env.ADMIN_GITHUB_LOGIN || '').toLowerCase();
+const COOKIE = '__Secure-ctrl';
+/** Limited to /admin, so public pages never carry it. Lax, or a link from a chat would arrive signed out. */
+const SCOPE = { path: '/admin', httpOnly: true, secure: true, sameSite: 'lax' } as const;
+const WEEK = 7 * 86_400; // as long as the session in the database
 
-function parseCookieHeader(header: string | null): { name: string; value: string }[] {
-  if (!header) return [];
-  return header
-    .split(';')
-    .map((pair) => {
-      const eq = pair.indexOf('=');
-      if (eq < 0) return null;
-      return { name: pair.slice(0, eq).trim(), value: decodeURIComponent(pair.slice(eq + 1).trim()) };
-    })
-    .filter((c): c is { name: string; value: string } => Boolean(c && c.name));
+const TOKEN = /^[0-9a-f]{64}$/;
+const hash = (token: string) => createHash('sha256').update(token).digest('hex');
+const sessionOf = (cookies: AstroCookies): string | null => {
+  const token = cookies.get(COOKIE)?.value ?? '';
+  return TOKEN.test(token) ? hash(token) : null;
+};
+
+/** Trades a one-time link for a session. False when it is used up, too old or made up. */
+export async function enter(cookies: AstroCookies, link: unknown): Promise<boolean> {
+  const c = db();
+  if (!c || typeof link !== 'string' || !TOKEN.test(link)) return false;
+  const token = randomBytes(32).toString('hex');
+  const { data, error } = await c.rpc('admin_enter', { p_link: hash(link), p_session: hash(token) });
+  if (error || data !== true) return false;
+  cookies.set(COOKIE, token, { ...SCOPE, maxAge: WEEK });
+  return true;
 }
 
-/** A request-scoped Supabase client bound to Astro's cookies (@supabase/ssr). */
-export function serverClient(cookies: AstroCookies, request: Request) {
-  return createServerClient(SUPABASE_URL, SUPABASE_KEY, {
-    cookies: {
-      getAll: () => parseCookieHeader(request.headers.get('cookie')),
-      setAll: (toSet) => {
-        for (const { name, value, options } of toSet) cookies.set(name, value, options);
-      },
-    },
-  });
+/** Whether this request belongs to the operator. Fails closed. */
+export async function isSignedIn(cookies: AstroCookies): Promise<boolean> {
+  const c = db(), session = sessionOf(cookies);
+  if (!c || !session) return false;
+  const { data, error } = await c.rpc('admin_session', { p_session: session });
+  return !error && data === true;
 }
 
-/** A Supabase user's GitHub login, lowercased ('' if absent). */
-export function operatorLogin(user: { user_metadata?: Record<string, unknown> } | null): string {
-  const meta = user?.user_metadata ?? {};
-  return String(meta.user_name ?? meta.preferred_username ?? '').toLowerCase();
+export async function leave(cookies: AstroCookies): Promise<void> {
+  const c = db(), session = sessionOf(cookies);
+  if (c && session) await c.rpc('admin_leave', { p_session: session });
+  cookies.delete(COOKIE, SCOPE);
 }
-
-/** True only for the allowlisted GitHub operator. Fails closed. */
-export function isAllowed(user: { user_metadata?: Record<string, unknown> } | null): boolean {
-  if (!ADMIN_LOGIN) return false;
-  const login = operatorLogin(user);
-  return Boolean(login) && login === ADMIN_LOGIN;
-}
-
-export const authConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY && ADMIN_LOGIN);

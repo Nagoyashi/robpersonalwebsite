@@ -6,7 +6,7 @@
 // server-side. Design ground truth is the handoff prototype (Control
 // Center.dc.html) — dark only, exact palette, literal values copied over.
 //
-// noindex + not linked from the public site. Auth gate (#24) wraps this next.
+// noindex + not linked from the public site. The middleware gates it (ADR-018).
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
@@ -16,7 +16,7 @@ import '@fontsource/poppins/600.css';
 import Sidebar from '../components/admin/Sidebar.astro';
 
 interface Props {
-  /** active nav key: overview | uptime | ideation | analytics | marketing | notes */
+  /** active nav key: overview | mochi | uptime | ideation | analytics | marketing | notes */
   page: string;
   title?: string;
 }
@@ -111,6 +111,14 @@ const { page, title } = Astro.props;
       }
       .adm-shell.is-collapsed .adm-side-collapsed {
         display: flex;
+      }
+      @media (max-width: 760px) {
+        .adm-shell {
+          flex-direction: column;
+        }
+        .adm-shell main {
+          padding: 22px 16px 48px !important;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .adm *,
