@@ -355,3 +355,19 @@ from the codebase rather than told to me — please verify.
   their own files only; a subdomain for the admin would remove the risk.
 - **Revisit when.** A second person needs access, or the games get a public
   launch (then move `/admin` to its own subdomain).
+
+## ADR-019 — A relay to the game server for networks that cut supabase.co
+
+- **Context.** On 2027-01-01 Mochi Games did not load under kissrobert.com on a
+  Russian network, but did under the `vercel.app` address of this site. Signing
+  in there still failed: the game server's log shows accepted sign-ins after
+  which the app falls silent, which fits a cut line to supabase.co.
+- **Decision.** `/api/spiele-relay/*` passes the app's calls on to the game
+  server. The app uses it only under a `vercel.app` address, everybody else
+  keeps the direct way. Fixed target, a list of allowed calls, three headers,
+  no cookies. Live updates (WebSocket) are not relayed; the app asks every few
+  seconds instead.
+- **Known limit.** Relayed players share Vercel's addresses, so limits per
+  address (new accounts, guests, sign-ins) count for them together.
+- **Revisit when.** Many people play this way, or the games move to their own
+  server and domain.
