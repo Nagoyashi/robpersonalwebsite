@@ -1,6 +1,6 @@
-const CACHE = 'reisespiele-898c43eebca6';
-const FILES = ["./","./assets/comfortaa-cyrillic-700-normal-JYapvXIo.woff2","./assets/comfortaa-latin-ext-700-normal-YlgQNnFf.woff2","./assets/de-CWhCk-3H.js","./assets/en-CRLzJCX3.js","./assets/en-DYImqB8Y.js","./assets/es-BVMZYVbG.js","./assets/es-CPllKvmj.js","./assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/fr-D78oWs5r.js","./assets/fr-yrYrB_-4.js","./assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","./assets/hu-8iMfKcxZ.js","./assets/hu-C046MzW4.js","./assets/index-B5czrAG7.js","./assets/index-DAcNkuyI.css","./assets/module-CRI8lbVs.js","./assets/nunito-cyrillic-wght-normal-DJDsJNs-.woff2","./assets/pt-CUjWqeyE.js","./assets/pt-H3jSUAbG.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./assets/righteous-latin-ext-400-normal-rbdiPHGJ.woff2","./assets/ru-bp3DraCK.js","./assets/ru-sjTx3bMR.js","./assets/russo-one-cyrillic-400-normal-RG7kXXP2.woff2","./assets/start-BIH2H_D3.js","./assets/start-BL6187eS.css","./icon-180.png","./icon-192.png","./icon-512.png","./manifest.webmanifest","./wortlisten.txt"];
-const ENTRY = ["assets/index-B5czrAG7.js","assets/index-DAcNkuyI.css"];
+const CACHE = 'reisespiele-4dc46bcb5e27';
+const FILES = ["./","./assets/comfortaa-cyrillic-700-normal-JYapvXIo.woff2","./assets/comfortaa-latin-ext-700-normal-YlgQNnFf.woff2","./assets/de-CWhCk-3H.js","./assets/en-BqjfhS0_.js","./assets/en-DYImqB8Y.js","./assets/es-BVMZYVbG.js","./assets/es-DmOl-n-l.js","./assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","./assets/fr-B-K5AwKm.js","./assets/fr-D78oWs5r.js","./assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","./assets/hu-C046MzW4.js","./assets/hu-DKqXu0Zj.js","./assets/index-BHirXaK3.css","./assets/index-C3bwTtDR.js","./assets/module-CRI8lbVs.js","./assets/nunito-cyrillic-wght-normal-DJDsJNs-.woff2","./assets/pt-CUjWqeyE.js","./assets/pt-DO4-FUzf.js","./assets/righteous-latin-400-normal-DIzXvQUm.woff2","./assets/righteous-latin-ext-400-normal-rbdiPHGJ.woff2","./assets/ru-XG0RnMhV.js","./assets/ru-sjTx3bMR.js","./assets/russo-one-cyrillic-400-normal-RG7kXXP2.woff2","./assets/start-DEuIBGlZ.js","./assets/start-SmOpAXVD.css","./badge-96.png","./manifest.webmanifest","./mochi-180.png","./mochi-192.png","./mochi-512.png","./wortlisten.txt"];
+const ENTRY = ["assets/index-BHirXaK3.css","assets/index-C3bwTtDR.js"];
 // While a release rolls out, the host may still send the old page. Stored with the new files it would stay blank offline, so such a mix is thrown away and tried again later.
 const store = async () => {
   const c = await caches.open(CACHE);
@@ -27,11 +27,17 @@ self.addEventListener('push', (e) => { e.waitUntil((async () => {
   let call = {}, words = {};
   try { call = e.data.json(); } catch { /* shown without the table */ }
   try { words = await (await (await caches.open('mochi-calls')).match('./calls.json')).json(); } catch { /* shown without words */ }
-  const game = words.games?.[call.game] ?? '', others = Array.isArray(call.others) ? call.others.join(', ') : '';
-  const parts = [game, others], by = typeof call.by === 'string' ? call.by : '';
-  const title = by ? words.call?.replace('{0}', () => by) : words.turn;
-  const body = game && others && words.with ? words.with.replace(/\{([01])\}/g, (_, i) => parts[i]) : game;
-  await self.registration.showNotification(title ?? 'Mochi Games', { body, icon: './icon-192.png', data: by ? '#einladung' : '#tisch=' + call.trip + '.' + call.table, ...(call.table && { tag: call.table, renotify: true }) });
+  const text = (x) => (typeof x === 'string' ? x : ''), list = (x) => (Array.isArray(x) ? x : []);
+  const fill = (t, ...values) => text(t).replace(/\{(\d)\}/g, (_, i) => values[i] ?? '');
+  const game = text(words.games?.[call.game]), by = text(call.by), from = text(call.from) || text(words.bots?.[call.bot]), others = list(call.others).join(', ');
+  // What the app of this phone has no words for yet is left out.
+  const news = list(call.news).map(([key, ...values]) => fill(words.news?.[key], ...values)).filter(Boolean).join('. ');
+  const did = !from ? news : call.fresh ? fill(words.fresh, from) : news ? from + ': ' + news : fill(words.moved, from);
+  // With only two at the table, the name is already there.
+  const company = others && (by || !from || list(call.others).length > 1) ? fill(words.company, others) : '';
+  const title = [by ? fill(words.call, by) : text(words.turn), game].filter(Boolean).join(': ') || 'Mochi Games';
+  const body = (by ? [company, text(words.tap)] : [did, company]).filter(Boolean).join('\n');
+  await self.registration.showNotification(title, { body, icon: './mochi-192.png', badge: './badge-96.png', data: by ? '#einladung' : '#tisch=' + call.trip + '.' + call.table, ...(call.table && { tag: call.table, renotify: true }) });
 })()); });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
