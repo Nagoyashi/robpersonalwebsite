@@ -62,8 +62,8 @@ const updated = '2. Januar 2027';
         <li>dein Passwort und dein Notfallcode, beide nur als Hash, also nicht lesbar,</li>
         <li>XP, Cookies (die Spielwährung der App), Siege, Runden, Erfolge und Kostüme, je Gerät mit einer zufälligen Gerätekennung,</li>
         <li>deine Freunde, dein Freundescode und offene oder abgelehnte Anfragen,</li>
-        <li>deine Reisen, Einladungen, Tische, Spielzüge und Punkte,</li>
-        <li>Ergebnisse der täglichen Challenge: Zeit, Hinweise, Serie und Serienschutz.</li>
+        <li>deine Reisen, Einladungen, Spiele, Spielzüge und Punkte,</li>
+        <li>die Tage, an denen du gespielt hast, mit dem Stand deiner Serie und deines Serienschutzes, sowie Ergebnisse beim Spiel des Tages: Zeit und Hinweise.</li>
       </ul>
       <p>
         Benutzername und Passwort sind für einen Account nötig. Ohne Account kannst du die App trotzdem allein und zusammen auf einem Gerät nutzen, und einige Runden gegen Bots. Für weitere Runden gegen Bots brauchst du einen Account oder einen Gastzugang. Grundlage ist die Bereitstellung der Online-Spiele, die du nutzen möchtest (Art. 6 Abs. 1 lit. b DSGVO).
@@ -71,13 +71,13 @@ const updated = '2. Januar 2027';
 
       <h2>6. Als Gast spielen</h2>
       <p>
-        Du kannst auch ohne Account als Gast spielen und dabei einer Reise beitreten. Dann werden nur dein Name (ohne Eingabe „Gast“), deine Figur, deine Serie, deine Ergebnisse der täglichen Challenge und, falls du auf einer Reise bist, die Reise, deine Tische und deine Punkte gespeichert. Sie werden gelöscht, wenn du den Gastzugang im Profil beendest oder 30 Tage nicht wiederkommst. Machst du aus dem Gastzugang einen Account, gehören sie ab dann zu deinem Account.
+        Du kannst auch ohne Account als Gast spielen und dabei einer Reise beitreten. Dann werden nur dein Name (ohne Eingabe „Gast“), deine Figur, deine Serie, deine Ergebnisse beim Spiel des Tages und, falls du auf einer Reise bist, die Reise, deine Spiele und deine Punkte gespeichert. Sie werden gelöscht, wenn du den Gastzugang im Profil beendest oder 30 Tage nicht wiederkommst. Machst du aus dem Gastzugang einen Account, gehören sie ab dann zu deinem Account.
       </p>
 
       <h2>7. Was andere sehen</h2>
       <ul>
-        <li><strong>Mitreisende</strong> sehen deinen Anzeigenamen, deine Figur, deine Punkte und ob du gerade auf der Reise oder am Tisch bist.</li>
-        <li><strong>Freunde</strong> sehen, ob du die App gerade offen hast, deine XP dieser und der letzten Woche und deine Serie in der täglichen Challenge.</li>
+        <li><strong>Mitreisende</strong> sehen deinen Anzeigenamen, deine Figur, deine Punkte, deine Ergebnisse beim Spiel des Tages, an welchen Tagen du gespielt hast, deine Serie und ob du gerade die Reise oder das Spiel offen hast.</li>
+        <li><strong>Freunde</strong> sehen, ob du die App gerade offen hast, deine XP dieser und der letzten Woche, wann du zuletzt gespielt hast und deine Serie.</li>
         <li><strong>Mitreisende, Freunde und Personen, denen du eine Freundschaftsanfrage geschickt hast,</strong> können dein Profil öffnen: XP, Siege, Runden, Erfolge, den Monat deines Beitritts und gemeinsame Reisen.</li>
       </ul>
       <p>
@@ -86,10 +86,10 @@ const updated = '2. Januar 2027';
 
       <h2>8. Mitteilungen aufs Handy</h2>
       <p>
-        Schaltest du Mitteilungen ein, meldet sich dein Gerät, wenn du dran bist oder ein Freund dich an einen Tisch einlädt. Dafür werden die Adresse, die dein Browser für Mitteilungen erzeugt, und die Schlüssel zum Verschlüsseln bei deinem Account gespeichert. Die Mitteilung nennt das Spiel, die Leute am Tisch und den letzten Zug. Sie wird verschlüsselt und vom Dienst deines Browsers oder Geräts zugestellt (Apple, Google, Mozilla oder Microsoft), der Daten auch außerhalb der EU verarbeiten kann.
+        Schaltest du Mitteilungen ein, meldet sich dein Gerät, wenn du dran bist oder ein Freund dich zu einem Spiel einlädt. Dafür werden die Adresse, die dein Browser für Mitteilungen erzeugt, und die Schlüssel zum Verschlüsseln bei deinem Account gespeichert. Die Mitteilung nennt das Spiel, die Mitspieler und den letzten Zug. Sie wird verschlüsselt und vom Dienst deines Browsers oder Geräts zugestellt (Apple, Google, Mozilla oder Microsoft), der Daten auch außerhalb der EU verarbeiten kann.
       </p>
       <p>
-        Damit du nicht unnötig gestört wirst, merkt sich die App, welchen Zug du an einem Tisch zuletzt gesehen hast und ob du eine Einladung gesehen hast.
+        Damit du nicht unnötig gestört wirst, merkt sich die App, welchen Zug du in einem Spiel zuletzt gesehen hast und ob du eine Einladung gesehen hast.
       </p>
       <p>
         Das geschieht nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den Einstellungen der App widerrufen. Die Adresse wird gelöscht, wenn du Mitteilungen ausschaltest, deinen Account löschst oder der Dienst sie als ungültig meldet.
@@ -113,9 +113,9 @@ const updated = '2. Januar 2027';
       <h2>12. Wie lange gespeichert wird</h2>
       <ul>
         <li>Account, Freunde und Profil: bis du deinen Account löschst. Das geht jederzeit im Profil unter Einstellungen.</li>
-        <li>Tische, die niemand mehr nutzt: 60 Tage.</li>
+        <li>Spiele, die niemand mehr weiterspielt: 60 Tage.</li>
         <li>XP pro Tag für das Wochenrennen: etwa 35 Tage.</li>
-        <li>Ergebnisse der täglichen Challenge: Einträge, die älter als etwa 150 Tage sind, werden beim nächsten Ergebnis gelöscht.</li>
+        <li>Gespielte Tage und Ergebnisse beim Spiel des Tages: Einträge, die älter als etwa 30 Tage sind, werden beim nächsten Eintrag gelöscht.</li>
         <li>Gastzugänge: bis du sie im Profil beendest, sonst 30 Tage nach dem letzten Besuch.</li>
       </ul>
 
