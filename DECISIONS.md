@@ -390,6 +390,6 @@ from the codebase rather than told to me — please verify.
   connection the app stays empty.
 - **Known limits.** A passkey belongs to one address: `kissrobert.com` (any
   subdomain, so it survives the move ADR-018 asks for) or the `vercel.app`
-  address, which also works on networks that block the domain. Whoever can
-  unlock the phone's keychain can enter.
+  address. The latter may help on networks that block the domain (not tested
+  there). Whoever can unlock the phone's keychain can enter.
 - **Revisit when.** A second person needs access.
