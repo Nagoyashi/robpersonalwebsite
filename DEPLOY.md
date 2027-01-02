@@ -38,15 +38,21 @@ Pages flow** (ADR-002/008 — retired).
      repo **variable** `CTRL_PING_URL` = the deployed origin (e.g.
      `https://kissrobert.com`) so the cron Actions know where to call.
 
-## Getting into `/admin` (ADR-018)
+## Getting into `/admin` (ADR-018, ADR-020)
 
 Robert asks Claude for a link, or runs this himself in the SQL editor of the
 Supabase project `kissrobert-control-center`:
 
 ```sql
 select private.admin_link();  -- works once, within ten minutes
-select private.admin_lock();  -- emergency: ends every session and link
+select private.admin_lock();  -- emergency: ends every session, link and passkey
 ```
+
+As an app on an iPhone: open `/admin/login` in Safari, Share → Add to Home
+Screen, open the app, paste a link, then more → access → set up Face ID. From
+then on Face ID is enough. On networks that block the domain, doing all of it at
+`https://robpersonalwebsite.vercel.app/admin/login` may work without a VPN (not
+tested there); links work at both addresses.
 
 ## Mochi Games in the control center (ADR-018)
 

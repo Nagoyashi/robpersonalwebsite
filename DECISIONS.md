@@ -371,3 +371,25 @@ from the codebase rather than told to me — please verify.
   address (new accounts, guests, sign-ins) count for them together.
 - **Revisit when.** Many people play this way, or the games move to their own
   server and domain.
+
+## ADR-020 — `/admin` as an installable app, opened with a passkey
+
+- **Status.** Accepted. Extends ADR-018, whose one-time link stays the first way in.
+- **Context.** Robert wants the admin on his phone's home screen, for him alone.
+  An app on an iPhone's home screen keeps its own cookies, so a link opened in
+  Safari does not sign the app in, and asking for a link every week is tedious.
+- **Decision.** A manifest limited to `/admin` and a tab bar on phones. A link
+  can be pasted into the locked page; whoever is in can add a passkey (Face ID)
+  under `/admin/access`, and remove passkeys and sessions there. Signatures are
+  checked by `@simplewebauthn/server` and `/browser` (new dependencies): this is
+  not code to write ourselves.
+- **Details.** User verification is required, challenges work once and for five
+  minutes, addresses are a fixed list, sessions still last seven days. Removing
+  a passkey ends its sessions; `private.admin_lock()` removes passkeys as well.
+- **No service worker.** Nothing of the admin is stored on the device. Without a
+  connection the app stays empty.
+- **Known limits.** A passkey belongs to one address: `kissrobert.com` (any
+  subdomain, so it survives the move ADR-018 asks for) or the `vercel.app`
+  address. The latter may help on networks that block the domain (not tested
+  there). Whoever can unlock the phone's keychain can enter.
+- **Revisit when.** A second person needs access.

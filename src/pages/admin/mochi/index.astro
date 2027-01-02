@@ -1,0 +1,80 @@
+---
+export const prerender = false; // private plane — server-rendered (ADR-009)
+import '../../../styles/admin-mochi.css';
+import AdminShell from '../../../layouts/AdminShell.astro';
+import PageHeader from '../../../components/admin/PageHeader.astro';
+import DayChart from '../../../components/admin/DayChart.astro';
+import { ago, count as n, date as day, overview, people } from '../../../lib/ctrl/mochi';
+
+const RANGES = [30, 90] as const;
+const ask = Astro.url.searchParams;
+const range = RANGES.find((n) => String(n) === ask.get('days')) ?? 30;
+const [o, newest] = await Promise.all([overview(range), people('', 0, 'new')]);
+const today = o?.days[o.days.length - 1];
+
+let sum = o?.before ?? 0;
+const total = o?.days.map((d) => ({ day: d.day, value: (sum += d.joined) })) ?? [];
+const tiles = o ? [
+  { label: 'accounts', value: n(o.accounts), more: `+${n(today?.joined ?? 0)} today, +${n(o.joined7)} in 7 days` },
+  { label: 'played today', value: n(o.active1), more: `${n(o.active7)} in 7 days` },
+  { label: 'played in 30 days', value: n(o.active30), more: o.accounts ? `${Math.round((o.active30 / o.accounts) * 100)} % of accounts` : '—' },
+  { label: 'still playing', value: o.older ? `${n(o.stayed)} of ${n(o.older)}` : '—', more: 'joined over a week ago, played this week' },
+  { label: 'rounds, all time', value: n(o.rounds), more: 'as reported by accounts' },
+  { label: 'open trips', value: n(o.trips), more: `${n(o.tables)} running online table${o.tables === 1 ? '' : 's'}` },
+  { label: 'friendships', value: n(o.friends), more: 'accepted requests' },
+  { label: 'guests', value: n(o.guests), more: 'on a trip without an account' },
+] : [];
+const games = o?.games.slice(0, 12) ?? [], best = Math.max(1, ...games.map((g) => g.online + g.phone));
+---
+
+<AdminShell page="mochi" title="rob//ctrl — mochi games">
+  <div class="mochi">
+    <PageHeader name="mochi games" subtitle="growth · usage" />
+
+    {
+      !o ? (
+        <p class="panel sorry">
+          The games database did not answer. It may be asleep, or the key is not set up yet (DEPLOY.md, “Mochi Games in
+          the control center”). No numbers are shown rather than wrong ones.
+        </p>
+      ) : (
+        <>
+          <ul class="tiles">{tiles.map((t) => <li class="panel"><span>{t.label}</span><b>{t.value}</b><small>{t.more}</small></li>)}</ul>
+
+          <nav class="range" aria-label="period">
+            {RANGES.map((r) => <a href={`/admin/mochi?days=${r}`} aria-current={r === range ? 'true' : undefined}>{r} days</a>)}
+          </nav>
+          <div class="charts">
+            <DayChart title="Accounts" note="all accounts that exist today, by the day they joined" kind="line" unit={['account', 'accounts']} points={total} />
+            <DayChart title="New accounts" note="per day" unit={['new account', 'new accounts']} points={o.days.map((d) => ({ day: d.day, value: d.joined }))} />
+            <DayChart title="People playing" note={`per day, signed-in accounts only${o.active_since ? `, counted since ${day(o.active_since)}` : ''}`} unit={['person', 'people']} points={o.days.map((d) => ({ day: d.day, value: d.active }))} />
+            <figure class="panel games">
+              <figcaption><strong>Most played games</strong><span>{o.games_since ? `rounds in ${range} days, counted since ${day(o.games_since)}` : 'counting starts with the next app release'}</span></figcaption>
+              {games.length === 0 && <p class="none">nothing counted yet</p>}
+              <ol>
+                {games.map((g) => (
+                  <li title={`${n(g.online)} online, ${n(g.phone)} on one phone`}>
+                    <span>{g.game}</span>
+                    <i><b style={`width:${((g.online + g.phone) / best) * 100}%`} /></i>
+                    <em>{n(g.online + g.phone)}</em>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          </div>
+          <p class="fine">
+            Only people who are signed in show up here. Whoever plays without an account leaves no trace, so real usage
+            is higher. Texas Hold’em is not part of the game count.
+          </p>
+        </>
+      )
+    }
+
+    {newest && newest.people.length > 0 && (
+      <section class="panel">
+        <header><div><strong>Newest users</strong></div><a class="button" href="/admin/mochi/users?sort=new">all users</a></header>
+        <ul class="rows">{newest.people.slice(0, 5).map((p) => <li><a href={`/admin/mochi/users/${p.id}`}><b>{p.username}{p.vip && <i>★ VIP</i>}</b><span>joined {ago(p.joined)}</span><em>{n(p.rounds)} rounds</em></a></li>)}</ul>
+      </section>
+    )}
+  </div>
+</AdminShell>

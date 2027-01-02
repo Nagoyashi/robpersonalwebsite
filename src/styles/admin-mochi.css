@@ -1,0 +1,49 @@
+/* Shared by the pages under /admin/mochi and by /admin/access and /admin/more. Everything sits below .mochi. */
+.mochi { max-width: 1200px; margin: 0 auto; }
+.mochi .panel { margin: 0; padding: 18px 20px; background: #090b14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; min-width: 0; }
+.mochi .panel + .panel { margin-top: 12px; }
+.mochi .tiles { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.mochi .tiles .panel { margin: 0; }
+.mochi .tiles span { display: block; font-size: 12.5px; color: #8b949e; }
+.mochi .tiles b { display: block; font-size: 28px; font-weight: 600; line-height: 1.35; color: #f0f3f8; }
+.mochi .tiles small { display: block; font-size: 12px; line-height: 1.4; color: #8b949e; }
+.mochi .sorry { margin-bottom: 18px; color: #d29922; font-size: 14px; }
+.mochi .range { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.mochi .range a, .mochi .button, .mochi button { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; background: transparent; font-size: 13px; color: #c9d1d9; text-decoration: none; cursor: pointer; }
+.mochi .range a[aria-current], .mochi .on { border-color: rgba(0, 224, 255, 0.45); background: rgba(0, 224, 255, 0.08); color: #00e0ff; }
+.mochi .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.mochi .charts > * { margin: 0; }
+.mochi strong { display: block; font-size: 15px; font-weight: 600; color: #f0f3f8; }
+.mochi figcaption span, .mochi header span, .mochi .none { font-size: 12px; color: #8b949e; }
+.mochi .games ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 7px; }
+.mochi .games li { display: grid; grid-template-columns: 96px 1fr 48px; align-items: center; gap: 10px; font-size: 13px; }
+.mochi .games span { overflow: hidden; text-overflow: ellipsis; }
+.mochi .games i { height: 14px; }
+.mochi .games i b { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: #00a3bd; }
+.mochi .games em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.mochi .fine { margin: 12px 0 22px; font-size: 12px; color: #8b949e; }
+.mochi .panel .fine { margin-bottom: 0; }
+.mochi header, .mochi .search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mochi header { justify-content: space-between; margin-bottom: 10px; }
+.mochi .search { margin-bottom: 12px; }
+/* 16px, or an iPhone zooms in on the field. */
+.mochi .search input { flex: 1; max-width: 320px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; background: #03040a; font-size: 16px; color: #f0f3f8; }
+.mochi .done { margin: 0 0 12px; font-size: 13px; color: #3fb950; }
+.mochi .done.bad { color: #d29922; }
+.mochi .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: #00e0ff; text-decoration: none; }
+
+/* Lists: two lines on a phone, one row with columns where there is room. */
+.mochi .rows { list-style: none; margin: 0; padding: 0; }
+.mochi .rows li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.mochi .rows li > a, .mochi .rows li > div { min-height: 56px; padding: 8px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; font-size: 13px; line-height: 1.45; color: #8b949e; text-decoration: none; }
+.mochi .rows b { font-size: 15px; font-weight: 500; color: #f0f3f8; overflow: hidden; text-overflow: ellipsis; }
+.mochi .rows b i { margin-left: 8px; font-size: 12px; font-style: normal; color: #00e0ff; white-space: nowrap; }
+.mochi .rows span { grid-area: 2 / 1; }
+.mochi .rows em { grid-area: 1 / 2 / span 2; text-align: right; font-style: normal; font-variant-numeric: tabular-nums; }
+.mochi .rows em small { display: block; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .mochi .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mochi .panel { padding: 14px; }
+  .mochi .tiles .panel { padding: 12px 14px; }
+}

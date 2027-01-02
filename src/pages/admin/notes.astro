@@ -8,7 +8,7 @@ const initial = await listNotes();
 ---
 
 <AdminShell page="notes" title="rob//ctrl — notes">
-  <div style="max-width:1280px;margin:0 auto;height:calc(100vh - 98px);display:flex;flex-direction:column">
+  <div class="nt" style="max-width:1280px;margin:0 auto;height:calc(100vh - 98px);display:flex;flex-direction:column">
     <div style="margin-bottom:18px">
       <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:500;color:#f0f3f8">
         <span style="color:#ff2e97;text-shadow:0 0 8px rgba(255,46,151,.5);margin-right:8px">$</span>notes
@@ -16,6 +16,7 @@ const initial = await listNotes();
     </div>
 
     <div
+      class="nt-panes"
       style="flex:1;display:grid;grid-template-columns:180px 300px 1fr;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;background:#090b14;min-height:0"
     >
       <!-- folders -->
@@ -216,3 +217,15 @@ const initial = await listNotes();
     renderAll();
   </script>
 </AdminShell>
+
+<style>
+  /* On phones the three panes lie below each other. The inline styles describe the desktop, hence !important. */
+  @media (max-width: 760px) {
+    .nt { height: auto !important; }
+    .nt-panes { grid-template-columns: minmax(0, 1fr) !important; }
+    #nt-folders { display: grid !important; grid-template-columns: 1fr 1fr; border-right: 0 !important; }
+    #nt-list { max-height: 34svh; }
+    #nt-search { min-width: 0; font-size: 16px !important; }
+    #nt-editor { min-height: 46svh !important; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  }
+</style>

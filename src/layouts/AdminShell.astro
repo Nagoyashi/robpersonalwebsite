@@ -13,10 +13,12 @@ import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
+import AppHead from '../components/admin/AppHead.astro';
 import Sidebar from '../components/admin/Sidebar.astro';
+import TabBar from '../components/admin/TabBar.astro';
 
 interface Props {
-  /** active nav key: overview | mochi | uptime | ideation | analytics | marketing | notes */
+  /** active nav key, see components/admin/nav.ts */
   page: string;
   title?: string;
 }
@@ -27,10 +29,8 @@ const { page, title } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title ?? 'rob//ctrl — control center'}</title>
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <AppHead />
     <style is:global>
       /* Scoped to .adm so nothing leaks to the public plane (see the ComingSoon
          leak lesson). Tokens are inlined literally in markup to match the
@@ -117,7 +117,7 @@ const { page, title } = Astro.props;
           flex-direction: column;
         }
         .adm-shell main {
-          padding: 22px 16px 48px !important;
+          padding: calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom)) !important;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -158,6 +158,7 @@ const { page, title } = Astro.props;
       <main style="flex:1;min-width:0;padding:34px 40px 64px">
         <slot />
       </main>
+      <TabBar page={page} />
     </div>
 
     <script is:inline>
@@ -173,6 +174,16 @@ const { page, title } = Astro.props;
             const collapsed = shell.classList.toggle('is-collapsed');
             localStorage.setItem(KEY, collapsed ? '1' : '0');
           });
+        });
+      })();
+      // An installed app has no reload button and stays open for days. Coming
+      // back to it after a while fetches fresh numbers, unless something is
+      // being written.
+      (function () {
+        const loaded = Date.now();
+        document.addEventListener('visibilitychange', () => {
+          const busy = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '');
+          if (!document.hidden && !busy && Date.now() - loaded > 120_000) location.reload();
         });
       })();
     </script>

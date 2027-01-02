@@ -1,0 +1,48 @@
+---
+export const prerender = false; // private plane — server-rendered (ADR-009)
+import '../../../../styles/admin-mochi.css';
+import AdminShell from '../../../../layouts/AdminShell.astro';
+import PageHeader from '../../../../components/admin/PageHeader.astro';
+import DayChart from '../../../../components/admin/DayChart.astro';
+import { ago, count, date, isUser, person } from '../../../../lib/ctrl/mochi';
+
+const { id } = Astro.params;
+const p = isUser(id) ? await person(id) : null;
+if (!p) Astro.response.status = 404;
+const done = Astro.url.searchParams.get('done');
+const played = p?.days.filter((d) => d.xp > 0).length ?? 0;
+const tiles = p ? [
+  { label: 'last seen', value: ago(p.last), more: `joined ${date(p.joined)}` },
+  { label: 'days with XP', value: `${played} of 30`, more: p.streak ? `daily puzzle: streak ${p.streak.days}, ${ago(p.streak.day)}` : 'no daily puzzle yet' },
+  { label: 'rounds', value: count(p.rounds), more: `${count(p.wins)} won` },
+  { label: 'XP', value: count(p.xp), more: 'all time' },
+  { label: 'cookies', value: count(p.cookies), more: 'balance now' },
+  { label: 'friends', value: count(p.friends), more: `on ${count(p.trips)} trip${p.trips === 1 ? '' : 's'}` },
+  { label: 'devices', value: count(p.devices), more: p.calls ? `${p.calls} with notifications` : 'no notifications' },
+] : [];
+---
+
+<AdminShell page="users" title={`rob//ctrl — ${p?.username ?? 'not found'}`}>
+  <div class="mochi">
+    <a class="back" href="/admin/mochi/users">← all users</a>
+    {!p && <p class="panel sorry">This account does not exist any more, or the games database did not answer.</p>}
+    {p && (
+      <>
+        <PageHeader name={p.username} subtitle={p.vip ? '★ VIP' : 'account'} />
+        {done && <p role="status" class:list={['done', { bad: done === 'failed' }]}>{done === 'failed' ? 'Nothing changed, please try again.' : done === 'on' ? `${p.username} is a VIP now.` : `${p.username} is no longer a VIP.`}</p>}
+        <ul class="tiles">{tiles.map((t) => <li class="panel"><span>{t.label}</span><b>{t.value}</b><small>{t.more}</small></li>)}</ul>
+        <DayChart title="XP per day" note="the last 30 days" unit={['XP', 'XP']} points={p.days.map((d) => ({ day: d.day, value: d.xp }))} />
+        <section class="panel" style="margin-top:12px">
+          <header>
+            <div><strong>VIP</strong></div>
+            <form method="post" action="/admin/api/mochi/vip">
+              <input type="hidden" name="user" value={p.id} /><input type="hidden" name="vip" value={p.vip ? 'no' : 'yes'} />
+              <button class:list={[{ on: !p.vip }]}>{p.vip ? 'take VIP away' : 'make VIP'}</button>
+            </form>
+          </header>
+          <p class="fine">A VIP can buy everything in the shop with cookies, also costumes for achievements and out of season, and finds “+ 5,000 cookies” in the profile. It takes effect the next time the app syncs.</p>
+        </section>
+      </>
+    )}
+  </div>
+</AdminShell>
