@@ -14,7 +14,7 @@ const projectOpts = products.map((p) => ({ slug: p.slug, name: p.name }));
     <PageHeader name="marketing" subtitle="content pipeline · SEO articles · what's shipped & upcoming" />
 
     <!-- Kanban -->
-    <div id="mk-board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;align-items:start"></div>
+    <div id="mk-board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-bottom:26px;align-items:start"></div>
 
     <!-- SEO pipeline -->
     <div style="background:#090b14;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 22px 14px">

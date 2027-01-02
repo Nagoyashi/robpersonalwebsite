@@ -4,52 +4,88 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/poppins/400.css';
+import AppHead from '../../components/admin/AppHead.astro';
 import { isSignedIn } from '../../lib/ctrl/auth';
+import { siteOf } from '../../lib/ctrl/passkeys';
 
 if (await isSignedIn(Astro.cookies)) return Astro.redirect('/admin/mochi');
 const used = Astro.url.searchParams.has('error');
+const passkeys = siteOf(Astro.url) !== null;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>rob//ctrl — locked</title>
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <AppHead />
   </head>
   <body>
     <div class="wrap">
       <div class="logo">rob<span class="s">//</span><span class="c">ctrl</span></div>
       <div class="sub">control center</div>
 
-      {used && <div class="err">This link is used up or older than ten minutes. Ask for a new one.</div>}
+      <div class="err" role="status" hidden={!used}>This link is used up or older than ten minutes. Ask for a new one.</div>
 
-      <form method="post" action="/admin/auth/enter" hidden>
-        <input type="hidden" name="link" />
-        <button class="btn">open control center</button>
+      {passkeys && <button class="btn" type="button" id="face" hidden>open with Face ID</button>}
+
+      <form method="post" action="/admin/auth/enter">
+        <label for="link">or paste a personal link</label>
+        <div class="row"><input id="link" name="link" autocomplete="off" autocapitalize="none" spellcheck="false" required /><button class="btn small">open</button></div>
       </form>
-      <div class="note" data-locked>locked · opens with a personal link only</div>
+      <p class="note" id="install" hidden>To install: Share, then “Add to Home Screen”. Sign in there, the app does not share Safari’s session.</p>
     </div>
 
-    <script is:inline>
+    <script>
+      import { browserSupportsWebAuthn, startAuthentication } from '@simplewebauthn/browser';
+
+      const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q);
+      const form = $<HTMLFormElement>('form')!, link = $<HTMLInputElement>('#link')!, face = $<HTMLButtonElement>('#face'), err = $('.err')!;
+      const say = (text: string) => { err.textContent = text; err.hidden = false; };
+
       // The link carries its token behind the #, which browsers never send. It
       // goes out with the tap on the button, so a link preview cannot use it up.
       // A second link opened over this page changes only the part behind the #.
+      // In the installed app there is no address bar, so a link can be pasted.
+      const tokenIn = (text: string) => /(?:^|#)([0-9a-f]{64})$/.exec(text.trim())?.[1];
       function unlock() {
-        const token = location.hash.slice(1);
-        if (!/^[0-9a-f]{64}$/.test(token)) return;
+        const token = tokenIn(location.hash);
+        if (!token) return;
         history.replaceState(null, '', '/admin/login');
-        const form = document.querySelector('form');
-        form.elements.link.value = token;
-        form.hidden = false;
-        document.querySelector('[data-locked]').hidden = true;
-        const err = document.querySelector('.err');
-        if (err) err.hidden = true;
+        link.value = token;
+        err.hidden = true;
+        document.body.classList.add('unlocked');
       }
       unlock();
       addEventListener('hashchange', unlock);
+      form.addEventListener('submit', (e) => {
+        const token = tokenIn(link.value);
+        if (token) link.value = token;
+        else { e.preventDefault(); say('That is not a link for this page.'); }
+      });
+
+      if (face && browserSupportsWebAuthn()) {
+        face.hidden = false;
+        face.addEventListener('click', async () => {
+          face.disabled = true;
+          try {
+            const options = await fetch('/admin/auth/passkey/options', { method: 'POST' });
+            if (!options.ok) throw new Error();
+            const answer = await startAuthentication({ optionsJSON: await options.json() });
+            const r = await fetch('/admin/auth/passkey/enter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(answer) });
+            if (r.status === 403) return say('This passkey is not known here any more.');
+            if (!r.ok) throw new Error();
+            location.replace('/admin/mochi');
+          } catch (e) {
+            say(e instanceof Error && e.name === 'NotAllowedError' ? 'Not opened. The first time, paste a link, then set up Face ID under “more”, “access”.' : 'That did not work, please try again.');
+          } finally {
+            face.disabled = false;
+          }
+        });
+      }
+
+      const installed = matchMedia('(display-mode: standalone)').matches;
+      if (!installed && /iPhone|iPad/.test(navigator.userAgent)) $('#install')!.hidden = false;
     </script>
 
     <style>
@@ -115,11 +151,50 @@ const used = Astro.url.searchParams.has('error');
         padding: 10px 12px;
         margin-bottom: 20px;
       }
+      .small {
+        padding: 0 16px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      label {
+        display: block;
+        margin: 24px 0 8px;
+        font-size: 13px;
+        color: #8b949e;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        min-height: 46px;
+        box-sizing: border-box;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        background: #090b14;
+        color: #f0f3f8;
+        font-size: 16px;
+      }
+      /* Arrived with a link: one button is all there is to do. */
+      .unlocked :is(#face, label, input, #install) {
+        display: none;
+      }
+      .unlocked .row {
+        justify-content: center;
+      }
+      .unlocked .small {
+        padding: 13px 22px;
+      }
+      [hidden] {
+        display: none !important;
+      }
       .note {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 10.5px;
-        color: #6e7681;
-        margin-top: 22px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #8b949e;
+        margin-top: 28px;
       }
     </style>
   </body>

@@ -1,0 +1,21 @@
+---
+// The navigation on phones. The sidebar takes over from 761px.
+import { svg, tabs } from './nav';
+const { page } = Astro.props as { page: string };
+const MORE = '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>';
+const items = [...tabs, { key: 'more', label: 'more', href: '/admin/more', icon: MORE }];
+const active = tabs.some((t) => t.key === page) ? page : 'more';
+---
+
+<nav class="tabs" aria-label="control center">
+  {items.map((t) => <a href={t.href} aria-current={t.key === active ? 'page' : undefined}><Fragment set:html={svg(t.icon, 22)} />{t.label}</a>)}
+</nav>
+
+<style>
+  .tabs { display: none; }
+  @media (max-width: 760px) {
+    .tabs { position: fixed; inset: auto 0 0; z-index: 5; display: flex; padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); background: #06070f; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    a { flex: 1; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; line-height: 1.2; color: #8b949e; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a[aria-current] { color: #00e0ff; }
+  }
+</style>
