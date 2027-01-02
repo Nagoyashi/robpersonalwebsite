@@ -1,0 +1,41 @@
+---
+export const prerender = false; // private plane — server-rendered (ADR-009)
+import '../../../../styles/admin-mochi.css';
+import AdminShell from '../../../../layouts/AdminShell.astro';
+import PageHeader from '../../../../components/admin/PageHeader.astro';
+import { ago, count, PAGE, people, SORTS, type Sort } from '../../../../lib/ctrl/mochi';
+
+const ask = Astro.url.searchParams;
+const q = (ask.get('q') ?? '').trim().slice(0, 16);
+const sort = (Object.keys(SORTS) as Sort[]).find((s) => s === ask.get('sort')) ?? 'seen';
+const skip = Math.min(1_000_000, Math.max(0, Math.floor(Number(ask.get('skip')) || 0)));
+const list = await people(q, skip, sort);
+const link = (more: Record<string, string>) => `/admin/mochi/users?${new URLSearchParams({ ...(q && { q }), sort, ...more })}`;
+---
+
+<AdminShell page="users" title="rob//ctrl — mochi users">
+  <div class="mochi">
+    <PageHeader name="mochi users" subtitle={list ? `${count(list.total)} ${q ? 'found' : 'accounts'}` : 'not available'} />
+    <form class="search" method="get" action="/admin/mochi/users">
+      <input name="q" value={q} maxlength="16" placeholder="user name" aria-label="Search user name" autocapitalize="none" autocomplete="off" enterkeyhint="search" />
+      <input type="hidden" name="sort" value={sort} hidden /><button>search</button>
+    </form>
+    <nav class="range" aria-label="order">{Object.entries(SORTS).map(([key, label]) => <a href={link({ sort: key })} aria-current={key === sort ? 'true' : undefined}>{label}</a>)}</nav>
+    {!list && <p class="panel sorry">The games database did not answer. Please try again in a moment.</p>}
+    {list && (
+      <section class="panel">
+        {list.people.length === 0 && <p class="none">nobody found</p>}
+        <ul class="rows">
+          {list.people.map((p) => (
+            <li><a href={`/admin/mochi/users/${p.id}`}>
+              <b>{p.username}{p.vip && <i>★ VIP</i>}</b>
+              <span>{sort === 'new' ? `joined ${ago(p.joined)}` : `seen ${ago(p.last)}`} · {p.days} of 30 days</span>
+              <em>{count(p.rounds)} rounds<small>{count(p.xp)} XP</small></em>
+            </a></li>
+          ))}
+        </ul>
+        {list.total > PAGE && <nav class="range" aria-label="pages">{skip > 0 && <a href={link({ skip: String(Math.max(0, skip - PAGE)) })}>← previous</a>}{skip + PAGE < list.total && <a href={link({ skip: String(skip + PAGE) })}>next →</a>}</nav>}
+      </section>
+    )}
+  </div>
+</AdminShell>

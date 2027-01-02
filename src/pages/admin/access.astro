@@ -1,0 +1,77 @@
+---
+export const prerender = false; // private plane — server-rendered (ADR-009)
+import '../../styles/admin-mochi.css';
+import AdminShell from '../../layouts/AdminShell.astro';
+import PageHeader from '../../components/admin/PageHeader.astro';
+import { access } from '../../lib/ctrl/auth';
+import { siteOf } from '../../lib/ctrl/passkeys';
+
+const mine = await access(Astro.cookies), site = siteOf(Astro.url);
+const done = Astro.url.searchParams.get('done');
+const here = mine?.passkeys.some((p) => p.rp === site?.rp) ?? false;
+const at = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Vienna' }).format(new Date(iso));
+const WHAT: Record<string, string> = {
+  'auth.link': 'link made', 'auth.signin': 'opened with a link', 'auth.denied': 'link refused', 'auth.signout': 'signed out', 'auth.lock': 'everything locked', 'auth.signout.others': 'other sessions ended',
+  'auth.passkey.add': 'passkey added', 'auth.passkey.signin': 'opened with a passkey', 'auth.passkey.remove': 'passkey removed',
+};
+---
+
+<AdminShell page="access" title="rob//ctrl — access">
+  <div class="mochi">
+    <PageHeader name="access" subtitle="who can open this" />
+    {done && <p role="status" class:list={['done', { bad: done === 'failed' }]}>{done === 'failed' ? 'Nothing changed, please try again.' : 'Done.'}</p>}
+    {!mine && <p class="panel sorry">The database did not answer. Please try again in a moment.</p>}
+    {mine && (
+      <>
+        <section class="panel">
+          <header><div><strong>Face ID and other passkeys</strong><span>{here ? 'set up for this address' : site ? `not set up for ${site.rp} yet` : 'not available at this address'}</span></div>
+            {site && <button type="button" id="add" class:list={[{ on: !here }]} hidden>{here ? 'add another' : 'set up Face ID'}</button>}</header>
+          <p id="note" class="done bad" role="status" hidden></p>
+          <ul class="rows">
+            {mine.passkeys.map((p) => (
+              <li><div><b>{p.label}</b><span>{p.rp}<br />{p.used_at ? `last used ${at(p.used_at)}` : `added ${at(p.created_at)}`}</span>
+                <em><form method="post" action="/admin/api/access/remove"><input type="hidden" name="passkey" value={p.id} /><button aria-label={`Remove ${p.label}, ${p.rp}`}>remove</button></form></em></div></li>
+            ))}
+          </ul>
+          <p class="fine">Removing one also ends what it opened. A passkey works only at the address it was made for.</p>
+        </section>
+        <section class="panel">
+          <header><div><strong>Open sessions</strong><span>{mine.others === 0 ? 'only this one' : `this one and ${mine.others} more`}</span></div>
+            {mine.others > 0 && <form method="post" action="/admin/api/access/remove"><input type="hidden" name="others" value="yes" /><button>end the others</button></form>}</header>
+          <p class="fine">A session ends by itself after seven days.</p>
+        </section>
+        <section class="panel">
+          <strong>Last events</strong>
+          <ul class="rows">{mine.log.map((l) => <li><div><b>{WHAT[l.action] ?? l.action}</b><span>{at(l.created_at)}</span><em>{l.target}</em></div></li>)}</ul>
+        </section>
+      </>
+    )}
+  </div>
+</AdminShell>
+
+<script>
+  import { browserSupportsWebAuthn, startRegistration } from '@simplewebauthn/browser';
+
+  const add = document.querySelector<HTMLButtonElement>('#add'), note = document.querySelector<HTMLElement>('#note');
+  const say = (text: string) => { if (note) { note.textContent = text; note.hidden = false; } };
+  if (add && browserSupportsWebAuthn()) {
+    add.hidden = false;
+    add.addEventListener('click', async () => {
+      add.disabled = true;
+      try {
+        const options = await fetch('/admin/api/access/options', { method: 'POST' });
+        if (options.redirected) return location.reload(); // the session ran out meanwhile
+        if (!options.ok) throw new Error();
+        const answer = await startRegistration({ optionsJSON: await options.json() });
+        const saved = await fetch('/admin/api/access/add', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(answer) });
+        if (!saved.ok || saved.redirected) throw new Error();
+        location.href = '/admin/access?done=yes';
+      } catch (e) {
+        const name = e instanceof Error ? e.name : '';
+        say(name === 'InvalidStateError' ? 'This device already has a passkey for this address.' : name === 'NotAllowedError' ? 'Cancelled, nothing was set up.' : 'That did not work, please try again.');
+      } finally {
+        add.disabled = false;
+      }
+    });
+  }
+</script>

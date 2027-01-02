@@ -32,6 +32,7 @@ robpersonalwebsite/
 │   │   ├── format.ts       # Date / status-label helpers.
 │   │   └── ctrl/           # PRIVATE plane data layer (server-only; never client).
 │   │       ├── auth.ts     # One-time links and sessions (ADR-018).
+│   │       ├── passkeys.ts # Opening /admin with Face ID (ADR-020).
 │   │       ├── db.ts       # Service-role Postgres access: notes, marketing,
 │   │       │               #   uptime, snapshots, audit log (deny-by-default RLS).
 │   │       ├── mochi.ts    # Mochi Games: numbers, users, VIPs (ADR-018).
@@ -43,10 +44,10 @@ robpersonalwebsite/
 │   ├── content/            # /now + /uses Markdown sources.
 │   ├── layouts/
 │   │   ├── Base.astro      # PUBLIC shell: head/SEO/OG, self-hosted fonts, nav, footer.
-│   │   └── AdminShell.astro# PRIVATE shell: sidebar, control-center chrome.
+│   │   └── AdminShell.astro# PRIVATE shell: sidebar, tab bar on phones.
 │   ├── components/
 │   │   ├── *.astro         # Public pieces (Nav, Footer, FleetCard, StatusPill, …).
-│   │   └── admin/          # Control-center pieces (Sidebar, PageHeader, DayChart).
+│   │   └── admin/          # Control-center pieces (nav.ts, Sidebar, TabBar, AppHead, …).
 │   ├── pages/
 │   │   ├── index.astro     # Homepage (hero + status badge, fleet, now, contact mailto).
 │   │   ├── now/uses/log/…  # Public pages + imprint, privacy (all prerendered).
@@ -55,16 +56,18 @@ robpersonalwebsite/
 │   │   ├── admin/          # PRIVATE plane (prerender = false, gated):
 │   │   │   ├── index.astro #   Overview / Unified Ops View.
 │   │   │   ├── login.astro #   Locked page, takes the link (open — no redirect loop).
-│   │   │   ├── mochi.astro #   Mochi Games: growth, usage, VIPs.
+│   │   │   ├── mochi/      #   Mochi Games: growth, usage; users/: list, one account, VIP.
+│   │   │   ├── access.astro#   Passkeys and sessions. more.astro: the rest, for phones.
 │   │   │   ├── notes|marketing|uptime|analytics|ideation.astro
-│   │   │   ├── auth/       #   enter / signout.
-│   │   │   └── api/        #   CRUD JSON routes (notes, marketing, seo, mochi) — audited.
+│   │   │   ├── auth/       #   enter / signout / passkey.
+│   │   │   └── api/        #   CRUD JSON routes (notes, marketing, seo, mochi, access) — audited.
 │   │   └── api/cron/       # Cron endpoints (NOT under /admin; CRON_SECRET-gated):
 │   │       ├── ping.ts     #   uptime pinger (#Phase 3).
 │   │       └── snapshot.ts #   GitHub ops snapshotter (ADR-013, #25).
 │   └── styles/
-│       └── global.css      # All public styling (the single stylesheet).
-├── public/                 # Copied verbatim to the site root (favicon, og.png, …).
+│       ├── global.css      # All public styling (the single stylesheet).
+│       └── admin-mochi.css # Shared by the newer admin pages.
+├── public/                 # Copied verbatim to the site root (favicon, og.png, …). ctrl/: manifest and icon of the admin app.
 ├── supabase/
 │   ├── config.toml         # Supabase CLI project config.
 │   └── migrations/         # Ordered SQL migrations (control-center schema).

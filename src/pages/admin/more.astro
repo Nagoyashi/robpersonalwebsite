@@ -1,0 +1,16 @@
+---
+export const prerender = false; // private plane — server-rendered (ADR-009)
+// The rest of the control center on phones, where the tab bar has room for three pages.
+import '../../styles/admin-mochi.css';
+import AdminShell from '../../layouts/AdminShell.astro';
+import PageHeader from '../../components/admin/PageHeader.astro';
+import { others } from '../../components/admin/nav';
+---
+
+<AdminShell page="more" title="rob//ctrl — more">
+  <div class="mochi">
+    <PageHeader name="more" subtitle="the rest of the control center" />
+    <section class="panel"><ul class="rows">{others.map((e) => <li><a href={e.href}><b>{e.label}</b><span>{e.about}</span><em>→</em></a></li>)}</ul></section>
+    <form method="post" action="/admin/auth/signout" style="margin-top:16px"><button>sign out</button></form>
+  </div>
+</AdminShell>
