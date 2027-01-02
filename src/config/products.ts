@@ -84,6 +84,18 @@ export const products: Product[] = [
     stealth: true, // control-center: ◈ stealth
   },
   {
+    slug: 'mochi-games',
+    name: 'Mochi Games',
+    tagline:
+      'Card, board, puzzle and arcade games for your phone. Play offline against bots or online with friends. React + TypeScript + Supabase.',
+    status: 'live',
+    kind: 'app',
+    siteUrl: 'https://www.kissrobert.com/spiele/', // served from public/spiele in this repo
+    repo: { owner: 'Nagoyashi', name: 'reisespiele', public: false },
+    fallbackVersion: null, // no releases cut yet
+    fallbackDate: '2027-01-01', // last publish to public/spiele
+  },
+  {
     slug: 'cutecumber',
     name: 'Cutecumber',
     tagline: 'The cutest little link-in-bio — fast, private, no trackers, ever. Flask + SQLite on Fly.io.',

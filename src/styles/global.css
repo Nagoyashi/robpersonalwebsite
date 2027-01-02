@@ -332,6 +332,10 @@ a:hover {
 .fleet-grid .flagship {
   grid-column: 1 / -1;
 }
+/* Flagship row + an odd number of cards: the last one fills its row. */
+.fleet-grid .flagship ~ .card:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
 .card {
   display: flex;
   flex-direction: column;
