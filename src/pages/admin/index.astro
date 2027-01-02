@@ -55,7 +55,7 @@ const cur = await getProjectDetail(selected);
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6e7681;margin-top:2px">{cur.lastShipped}</div>
           </div>
         </div>
-        <div style="display:flex;gap:16px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;overflow-wrap:anywhere;font-family:'JetBrains Mono',monospace;font-size:12px">
           <span style="color:#6e7681">{cur.kindLabel}</span>
           {
             cur.siteUrl && (
@@ -95,7 +95,7 @@ const cur = await getProjectDetail(selected);
       </div>
 
       <!-- 3 — Done / Upcoming -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
         <div style="background:#090b14;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#3fb950;margin-bottom:12px">
             ✓ done this cycle
