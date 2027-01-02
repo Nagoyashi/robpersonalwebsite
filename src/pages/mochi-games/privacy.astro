@@ -8,7 +8,7 @@ import Base from '../../layouts/Base.astro';
 // The data processing agreement with Supabase is part of its terms: supabase.com/legal/dpa
 // Not a substitute for legal advice.
 // ────────────────────────────────────────────────────────────────────────────
-const updated = '1 January 2027';
+const updated = '2 January 2027';
 ---
 
 <Base lang="en" title="Privacy Policy for Mochi Games" description="What data the games app Mochi Games processes, and why.">
@@ -77,11 +77,12 @@ const updated = '1 January 2027';
       <h2>7. What others can see</h2>
       <ul>
         <li><strong>People on the same trip</strong> see your display name, avatar, scores, and whether you are on the trip or at the table right now.</li>
+        <li><strong>Strangers at an open table</strong> see only your display name, avatar, score in that game, and whether you are at the table right now. You only get to open tables if you open a seat to everyone yourself, ask to be given a free seat, or accept an invitation to such a table.</li>
         <li><strong>Friends</strong> see whether you have the app open right now, your XP of this week and the last one, and your daily challenge streak.</li>
         <li><strong>People on the same trip, friends, and people you have sent a friend request</strong> can open your profile: XP, wins, rounds, achievements, the month you joined and the trips you share.</li>
       </ul>
       <p>
-        Other players do not see your user name. Whether you are there right now is only passed on live and not stored.
+        Other players do not see your user name. Whether you are there right now is only shown to them live. To count how many people are online, and to keep open tables from getting stuck, the server stores when your app was last open. Others only see the total.
       </p>
 
       <h2>8. Notifications on your phone</h2>
@@ -104,6 +105,9 @@ const updated = '1 January 2027';
       <p>
         Sign-ups and failed attempts are counted so nobody can guess passwords. For this, your IP address is stored only as a hash and deleted after about one day. The legal basis is my legitimate interest in a secure app (Art. 6 (1) (f) GDPR).
       </p>
+      <p>
+        You can block or report others. What is stored is who blocked or reported whom and when, and for a report also the reason and the display name at that time. The person concerned is not told who it was. If three different people report someone within 30 days, open tables are closed to that account automatically until I have reviewed the reports or they are older than 30 days. Everything else in the app keeps working. If you think this is wrong, write to me. The legal basis is my legitimate interest in fair conduct in the app (Art. 6 (1) (f) GDPR).
+      </p>
 
       <h2>11. Where the data is stored</h2>
       <p>
@@ -113,7 +117,9 @@ const updated = '1 January 2027';
       <h2>12. How long data is kept</h2>
       <ul>
         <li>Account, friends and profile: until you delete your account. You can do so at any time in your profile under settings.</li>
-        <li>Tables nobody uses any more: 60 days.</li>
+        <li>Tables nobody uses any more: 60 days. Open tables: 14 days, or 1 day while somebody is still missing.</li>
+        <li>When your app was last open, for the online count: about 1 day.</li>
+        <li>Blocks: until you lift them or one of the two accounts is deleted. Reports: 180 days.</li>
         <li>XP per day for the weekly race: about 35 days.</li>
         <li>Daily challenge results: entries older than about 150 days are deleted when you send your next result.</li>
         <li>Guest access: until you leave the trip, otherwise 30 days after the last visit.</li>
@@ -121,7 +127,7 @@ const updated = '1 January 2027';
 
       <h2>13. Your rights</h2>
       <p>
-        You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object (Art. 21). You can withdraw consent at any time for the future. To do so, write to <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. There is no automated decision-making.
+        You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object (Art. 21). You can withdraw consent at any time for the future. To do so, write to <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. There are no automated decisions with legal or similarly significant effects (Art. 22). The automatic closing of open tables is described in section 10.
       </p>
       <p>
         You can also lodge a complaint with a supervisory authority. The one responsible is the <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener">Berlin Commissioner for Data Protection and Freedom of Information</a>.

@@ -8,7 +8,7 @@ import Base from '../../layouts/Base.astro';
 // The data processing agreement with Supabase is part of its terms: supabase.com/legal/dpa
 // Not a substitute for legal advice.
 // ────────────────────────────────────────────────────────────────────────────
-const updated = '1. Januar 2027';
+const updated = '2. Januar 2027';
 ---
 
 <Base lang="de" title="Datenschutz für Mochi Games" description="Welche Daten die Spiele-App Mochi Games verarbeitet und warum.">
@@ -77,11 +77,12 @@ const updated = '1. Januar 2027';
       <h2>7. Was andere sehen</h2>
       <ul>
         <li><strong>Mitreisende</strong> sehen deinen Anzeigenamen, deine Figur, deine Punkte und ob du gerade auf der Reise oder am Tisch bist.</li>
+        <li><strong>Fremde an einem offenen Tisch</strong> sehen nur deinen Anzeigenamen, deine Figur, deine Punkte in diesem Spiel und ob du gerade am Tisch bist. An offene Tische kommst du nur, wenn du selbst einen Platz für alle öffnest, dich an einen freien Platz setzen lässt oder eine Einladung an so einen Tisch annimmst.</li>
         <li><strong>Freunde</strong> sehen, ob du die App gerade offen hast, deine XP dieser und der letzten Woche und deine Serie in der täglichen Challenge.</li>
         <li><strong>Mitreisende, Freunde und Personen, denen du eine Freundschaftsanfrage geschickt hast,</strong> können dein Profil öffnen: XP, Siege, Runden, Erfolge, den Monat deines Beitritts und gemeinsame Reisen.</li>
       </ul>
       <p>
-        Deinen Benutzernamen sehen andere Spieler nicht. Ob du gerade da bist, wird nur live weitergegeben und nicht gespeichert.
+        Deinen Benutzernamen sehen andere Spieler nicht. Ob du gerade da bist, wird ihnen nur live angezeigt. Für die Zahl der Leute, die gerade online sind, und damit offene Tische nicht hängen bleiben, speichert der Server, wann deine App zuletzt offen war. Andere sehen davon nur die Gesamtzahl.
       </p>
 
       <h2>8. Mitteilungen aufs Handy</h2>
@@ -104,6 +105,9 @@ const updated = '1. Januar 2027';
       <p>
         Anmeldungen und Fehlversuche werden gezählt, damit niemand Passwörter durchprobiert. Dafür wird deine IP-Adresse nur als Hash gespeichert und nach etwa einem Tag gelöscht. Grundlage ist mein berechtigtes Interesse an einer sicheren App (Art. 6 Abs. 1 lit. f DSGVO).
       </p>
+      <p>
+        Du kannst andere blockieren oder melden. Gespeichert wird, wer wen wann blockiert oder gemeldet hat, bei einer Meldung auch der Grund und der Anzeigename zu diesem Zeitpunkt. Die betroffene Person erfährt nicht, von wem das kam. Melden drei verschiedene Leute jemanden innerhalb von 30 Tagen, sind offene Tische für diesen Account automatisch gesperrt, bis ich die Meldungen geprüft habe oder sie älter als 30 Tage sind. Alles andere in der App geht weiter. Hältst du eine Sperre für falsch, schreib mir. Grundlage ist mein berechtigtes Interesse an einem fairen Umgang in der App (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
 
       <h2>11. Wo die Daten liegen</h2>
       <p>
@@ -113,7 +117,9 @@ const updated = '1. Januar 2027';
       <h2>12. Wie lange gespeichert wird</h2>
       <ul>
         <li>Account, Freunde und Profil: bis du deinen Account löschst. Das geht jederzeit im Profil unter Einstellungen.</li>
-        <li>Tische, die niemand mehr nutzt: 60 Tage.</li>
+        <li>Tische, die niemand mehr nutzt: 60 Tage. Offene Tische: 14 Tage, solange noch jemand fehlt 1 Tag.</li>
+        <li>Wann deine App zuletzt offen war, für die Online-Zahl: etwa 1 Tag.</li>
+        <li>Blockierungen: bis du sie aufhebst oder einer der beiden Accounts gelöscht wird. Meldungen: 180 Tage.</li>
         <li>XP pro Tag für das Wochenrennen: etwa 35 Tage.</li>
         <li>Ergebnisse der täglichen Challenge: Einträge, die älter als etwa 150 Tage sind, werden beim nächsten Ergebnis gelöscht.</li>
         <li>Gastzugänge: bis du die Reise verlässt, sonst 30 Tage nach dem letzten Besuch.</li>
@@ -121,7 +127,7 @@ const updated = '1. Januar 2027';
 
       <h2>13. Deine Rechte</h2>
       <p>
-        Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib dafür an <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. Eine automatisierte Entscheidungsfindung findet nicht statt.
+        Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib dafür an <a href="mailto:kiro2160@gmail.com">kiro2160@gmail.com</a>. Automatisierte Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung (Art. 22) gibt es nicht. Die automatische Sperre für offene Tische steht in Abschnitt 10.
       </p>
       <p>
         Du kannst dich auch bei einer Aufsichtsbehörde beschweren. Zuständig ist die <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener">Berliner Beauftragte für Datenschutz und Informationsfreiheit</a>.
